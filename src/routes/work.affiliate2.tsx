@@ -170,7 +170,7 @@ type Affiliate2Persona = (typeof AFFILIATE2_USER_GROUPS)[number];
 function Affiliate2PersonaCard({ persona }: { persona: Affiliate2Persona }) {
   return (
     <div
-                          className="relative h-full rounded-xl border border-foreground/20 shadow overflow-hidden"
+                          className="relative rounded-xl border border-foreground/20 shadow overflow-hidden"
                         >
                           <div className="absolute inset-0 bg-white/10 backdrop-blur-md" />
                           <div className="relative p-6 text-foreground dark:text-primary">
@@ -1046,10 +1046,10 @@ As Grid mobile app does not have all the functionalities as the web version; in 
                   ))}
                 </div>
                 <div className="lg:hidden mb-10">
-                  <Carousel opts={{ loop: true }} className="relative group">
+                  <Carousel opts={{ loop: true, align: "start" }} className="relative group">
                     <CarouselContent className="-ml-[10px]">
                       {AFFILIATE2_USER_GROUPS.map((persona, idx) => (
-                        <CarouselItem key={`${persona.name}-${idx}`} className="pl-[10px] md:basis-[72%]">
+                        <CarouselItem key={`${persona.name}-${idx}`} className="pl-[10px] basis-[50%] md:basis-[33.333%]">
                           <Affiliate2PersonaCard persona={persona} />
                         </CarouselItem>
                       ))}
