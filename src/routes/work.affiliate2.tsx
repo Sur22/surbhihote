@@ -2312,7 +2312,7 @@ Users needed an easy way to control and manage the notifications they want and s
           </>
         )}
         {c.slug === "affiliate-platform-redesign" && (
-          <AiPanelTestingInitialCopyCopy />
+          <div className="mt-[46px]"><AiPanelTestingInitialCopyCopy /></div>
         )}
         {c.slug === "solace" && (
           <>
