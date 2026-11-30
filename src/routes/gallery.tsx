@@ -57,6 +57,19 @@ export const Route = createFileRoute("/gallery")({
       { name: "twitter:card", content: "summary" },
     ],
     links: [{ rel: "canonical", href: "https://surbhihote.com/gallery" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: "Gallery | Surbhi Hote",
+          description: "A visual collection of product design work by Surbhi Hote, Lead Product Designer, spanning enterprise platforms, dashboards, and B2B tools.",
+          url: "https://surbhihote.com/gallery",
+          author: { "@type": "Person", name: "Surbhi Hote", url: "https://surbhihote.com" },
+        }),
+      },
+    ],
   }),
 
   component: GalleryPage,
