@@ -1823,7 +1823,7 @@ As Grid mobile app does not have all the functionalities as the web version; in 
 
               <AiPanelSurveyCopy />
 
-                <div className="overflow-hidden rounded-sm bg-secondary p-2">
+                <div className="mt-[50px] overflow-hidden rounded-sm bg-secondary p-2">
                   <img src={defineImg2.url} alt="Affiliate workshop must have vs nice to have sticky notes" className="w-full h-auto object-contain" />
               </div>
               <p className="text-[10px] leading-relaxed text-foreground/85 mt-4">
