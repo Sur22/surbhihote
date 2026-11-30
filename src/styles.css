@@ -660,6 +660,14 @@ html:not(.dark) :is(.study-neutral-img-bg .bg-secondary, .ai-card.bg-secondary, 
   line-height: 1.15;
 }
 
+  /* The hero's bio line on phones: it reads smaller than the site's h3 there,
+     and the h3 look is a class, so the override has to be one too. */
+  @media (max-width: 767.98px) {
+    .hero-bio {
+      font-size: 20px;
+    }
+  }
+
 /* The site's h4: a small serif heading. It's a class so any element can wear
    the h4 look without changing its own heading level. */
 .h4 {

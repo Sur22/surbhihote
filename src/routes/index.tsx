@@ -531,13 +531,13 @@ function IndexPage() {
         </div>
         <div className="mx-auto max-w-[1100px] px-6 md:px-10">
           <div className="font-serif md:text-5xl text-6xl">
-            <p className="eyebrow hero-eyebrow mb-4">DEVELOPER → DESIGNER · END TO END · 0 → 1 → SCALE</p>
+            <p className="eyebrow hero-eyebrow mt-10 md:mt-0 mb-4">DEVELOPER → DESIGNER · END TO END · 0 → 1 → SCALE</p>
             <h1 className="font-serif text-[72px] leading-[1.1]">
               Hi, I'm <em className="text-accent">Surbhi</em>.
             </h1>
             <p
               ref={heroCopyRef}
-              className="h3 mt-4 text-foreground/80"
+              className="h3 hero-bio mt-4 text-foreground/80"
             >
               Senior product designer with 8+ years of experience simplifying complex, data-heavy B2B SaaS and enterprise platforms. I combine systems thinking with user insights to design scalable, data-driven solutions.
             </p>
