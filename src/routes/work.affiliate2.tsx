@@ -1049,7 +1049,7 @@ As Grid mobile app does not have all the functionalities as the web version; in 
                   <Carousel opts={{ loop: true, align: "start" }} className="relative group">
                     <CarouselContent className="-ml-[10px]">
                       {AFFILIATE2_USER_GROUPS.map((persona, idx) => (
-                        <CarouselItem key={`${persona.name}-${idx}`} className="pl-[10px] basis-[50%] md:basis-[33.333%]">
+                        <CarouselItem key={`${persona.name}-${idx}`} className="pl-[10px] basis-[336.67px]">
                           <Affiliate2PersonaCard persona={persona} />
                         </CarouselItem>
                       ))}
