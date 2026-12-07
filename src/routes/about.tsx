@@ -328,11 +328,11 @@ function AboutPage() {
       {/* Testimonials */}
       <section className="mx-auto max-w-[1100px] px-6 md:px-10 py-16 md:py-24">
         <p className="eyebrow mb-8">Testimonials</p>
-        <Carousel opts={{ loop: true }} className="relative">
+        <Carousel opts={{ loop: true }} className="relative group">
           <CarouselContent>
             {testimonials.map((t) => (
-              <CarouselItem key={t.name + t.role}>
-                <figure className="flex h-full flex-col border border-border rounded-sm p-6 md:p-10">
+              <CarouselItem key={t.name + t.role} className="flex items-center justify-center">
+                <figure className="flex h-full w-full flex-col border border-border rounded-sm p-6 md:p-10">
                   <blockquote className="max-w-[860px] font-serif text-xl leading-relaxed text-foreground/90">
                     {t.paragraphs.map((p, i) => (
                       <p key={p} className={i > 0 ? "mt-5" : undefined}>
@@ -351,11 +351,9 @@ function AboutPage() {
               </CarouselItem>
             ))}
           </CarouselContent>
-          <div className="mt-8 flex items-center justify-center gap-3">
-            <CarouselPrevious className="static h-9 w-9 translate-y-0" />
-            <CarouselDots className="mt-0" />
-            <CarouselNext className="static h-9 w-9 translate-y-0" />
-          </div>
+          <CarouselPrevious className="-left-6 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+          <CarouselNext className="-right-6 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+          <CarouselDots />
         </Carousel>
       </section>
 
