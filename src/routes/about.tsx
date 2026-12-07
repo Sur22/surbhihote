@@ -157,7 +157,7 @@ function AboutPage() {
           <div className="md:col-span-7 order-2">
             <div className="prose max-w-none space-y-6 text-base md:text-lg leading-relaxed text-foreground/80">
               <p>
-                Hi again! I am currently working at Ampersand, a B2B&nbsp; Enterprise Ad-Tech Company in New York.I am leading end to end design process and have been the sole product designer for the last four years. I blend tech, and design and strategy, to solve complex problems. I care most about outcomes that hold up after launch, not just screens that look good in a portfolio.
+                Hi again! I am currently working at Ampersand, a B2B&nbsp; Enterprise Ad-Tech Company in New York.I am leading end to end design process and have been the sole product designer for the last four years. I blend tech, design and strategy, to solve complex problems. I care most about outcomes that hold up after launch, not just screens that look good in a portfolio.
               </p>
               <p>
                 Before Ampersand, I was the founding designer at Suuchi Inc., where I built a B2B supply-chain platform from zero to one. I hold a Master's in Computer Science and started my career as a developer, which shapes how I design: I can sit with engineering in the details and still keep the whole system in view.
