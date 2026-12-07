@@ -186,6 +186,38 @@ function AboutPage() {
 
       <div className="mx-auto max-w-[1100px] px-6 md:px-10"><div className="rule" /></div>
 
+      {/* More about me */}
+      <section id="more-about-me" className="mx-auto max-w-[1100px] px-6 md:px-10 py-16 md:py-24">
+        <div className="mb-12">
+          <p className="eyebrow mb-4">More about me</p>
+          <h2 className="font-serif" style={{ fontSize: '62px' }}>{"\n"}</h2>
+          <p className="text-base md:text-lg leading-relaxed text-foreground/70 max-w-2xl">
+            A few things that fill the rest of my week.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-x-12 gap-y-10">
+          {[
+            { n: "01", t: "Behind the camera", d: "I shoot the city at odd hours: subway platforms, rooftops, the ten minutes before sunset." },
+            { n: "02", t: "Food first", d: "A neighbourhood only feels familiar once I know where to eat. I keep a running list and go back to test the good places." },
+            { n: "03", t: "Tea, always", d: "Conversations go better over a cup. It is the default offer at home and the reason I know the tea shops near me." },
+            { n: "04", t: "New York on foot", d: "I would rather walk than ride when the distance allows. It is how I learned the city and how I still find my way." },
+            { n: "05", t: "The long weekend", d: "When I can, I take the long weekend and go somewhere I have never been, usually with a camera and no fixed plan." },
+            { n: "06", t: "Books left open", d: "I am usually in the middle of two or three at once: design, technology, or something that has nothing to do with either." },
+          ].map((item) => (
+            <div key={item.n} className="flex gap-5">
+              <span className="font-serif text-2xl text-accent shrink-0">{item.n}</span>
+              <div>
+                <h3 className="font-serif text-2xl mb-2">{item.t}</h3>
+                <p className="text-base leading-relaxed text-foreground/75">{item.d}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-[1100px] px-6 md:px-10"><div className="rule" /></div>
+
       {/* Clients */}
       <section className="mx-auto max-w-[1100px] px-6 md:px-10 py-16 md:py-24">
         <div className="flex flex-col gap-8 md:gap-10">
