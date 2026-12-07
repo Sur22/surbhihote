@@ -268,9 +268,7 @@ function AboutPage() {
           </TabsContent>
 
           <TabsContent value="outside-work" className="mt-7">
-            <p className="mb-10 max-w-2xl text-base md:text-lg leading-relaxed text-foreground/70">
-              A few things that fill the rest of my week.
-            </p>
+            <h3 className="h3 mb-6">A few things that fill the rest of my week.</h3>
             <div className="grid md:grid-cols-2 gap-x-12 gap-y-10">
               {[
                 { t: "Mentoring", d: "I mentor early-career designers, design students and career changers.", icon: GraduationCap },
