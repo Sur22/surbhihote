@@ -288,7 +288,6 @@ function AboutPage() {
         <p className="text-base md:text-lg text-foreground/70 max-w-xl mb-12">
           Have a role in mind, a project idea, or just want to talk design over tea? I'd love to hear from you. Also up for a food and photo walk around the city.
         </p>
-        <div className="rule mb-12" />
         <div className="grid sm:grid-cols-2 gap-6 contact-discs">
           <a href="tel:+17134807041" className="hidden group border border-border rounded-sm p-6 md:p-8 hover:border-foreground transition-colors">
             <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center mb-8">
