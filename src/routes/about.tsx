@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useRef } from "react";
 import Autoplay from "embla-carousel-autoplay";
-import { Phone, Mail, Linkedin, Download } from "lucide-react";
+import { Phone, Mail, Linkedin, Download, Camera, UtensilsCrossed, Coffee, Footprints, Plane, BookOpen } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
 import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
@@ -198,21 +198,24 @@ function AboutPage() {
 
         <div className="grid md:grid-cols-2 gap-x-12 gap-y-10">
           {[
-            { n: "01", t: "Behind the camera", d: "I shoot the city at odd hours: subway platforms, rooftops, the ten minutes before sunset." },
-            { n: "02", t: "Food first", d: "A neighbourhood only feels familiar once I know where to eat. I keep a running list and go back to test the good places." },
-            { n: "03", t: "Tea, always", d: "Conversations go better over a cup. It is the default offer at home and the reason I know the tea shops near me." },
-            { n: "04", t: "New York on foot", d: "I would rather walk than ride when the distance allows. It is how I learned the city and how I still find my way." },
-            { n: "05", t: "The long weekend", d: "When I can, I take the long weekend and go somewhere I have never been, usually with a camera and no fixed plan." },
-            { n: "06", t: "Books left open", d: "I am usually in the middle of two or three at once: design, technology, or something that has nothing to do with either." },
-          ].map((item) => (
-            <div key={item.n} className="flex gap-5">
-              <span className="font-serif text-2xl text-accent shrink-0">{item.n}</span>
-              <div>
-                <h3 className="font-serif text-2xl mb-2">{item.t}</h3>
-                <p className="text-base leading-relaxed text-foreground/75">{item.d}</p>
+            { t: "Behind the camera", d: "I shoot the city at odd hours: subway platforms, rooftops, the ten minutes before sunset.", icon: Camera },
+            { t: "Food first", d: "A neighbourhood only feels familiar once I know where to eat. I keep a running list and go back to test the good places.", icon: UtensilsCrossed },
+            { t: "Tea, always", d: "Conversations go better over a cup. It is the default offer at home and the reason I know the tea shops near me.", icon: Coffee },
+            { t: "New York on foot", d: "I would rather walk than ride when the distance allows. It is how I learned the city and how I still find my way.", icon: Footprints },
+            { t: "The long weekend", d: "When I can, I take the long weekend and go somewhere I have never been, usually with a camera and no fixed plan.", icon: Plane },
+            { t: "Books left open", d: "I am usually in the middle of two or three at once: design, technology, or something that has nothing to do with either.", icon: BookOpen },
+          ].map((item) => {
+            const Icon = item.icon;
+            return (
+              <div key={item.t} className="flex gap-5">
+                <Icon size={26} strokeWidth={1.5} className="text-accent shrink-0 mt-1" aria-hidden />
+                <div>
+                  <h3 className="font-serif text-2xl mb-2">{item.t}</h3>
+                  <p className="text-base leading-relaxed text-foreground/75">{item.d}</p>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
