@@ -223,7 +223,7 @@ function AboutPage() {
             <div className="max-w-3xl">
               <h3 className="h3 mb-6">I started as a developer and followed the question before the code.</h3>
               <p className="text-lg leading-relaxed text-foreground/85">
-                I studied Information Technology Engineering and began my career writing software. What kept pulling me was not the implementation but the decision before it: what should this thing do, and for whom. A Master's in Computer Science kept the technical side comfortable, and design became the place where both halves of that curiosity could be used at once. Eight years later I am still answering the same question, only further upstream.
+                I was always drawing, painting or taking photos as a kid. After studying engineering and working as a developer, I found design was where my technical and creative sides finally fit together. I used to write the code. Now I'm the designer asking engineers to move something two pixels to the left. I understand both sides of that conversation.
               </p>
             </div>
           </TabsContent>
