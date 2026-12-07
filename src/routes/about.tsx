@@ -87,6 +87,19 @@ const services = [
   { n: "06", t: "AI Forward Design", d: "I embrace and adapt quickly to the changing technology and to the environment.I integrated AI in design process involving,Research, Writing, Prototyping, Testing and subsequent Design Iterations keeping human judgment at the center." },
 ];
 
+const testimonials = [
+  {
+    paragraphs: [
+      "I had the pleasure of having Surbhi in my engineering organization at Ampersand, where she was the sole UX designer on our AND platform. Surbhi owned design end to end, from user research all the way through implementation, and she did it with real ownership.",
+      "What stood out most was the impact of her research. Her findings showed that platform stability was hurting the customer experience, which led to the formation of our Stability Taskforce and helped improve the AND platform’s NPS score. That is UX research changing what the organization chose to work on.",
+      "Surbhi also worked closely with our engineering and QA teams every day. She understood technical constraints, was pragmatic about trade-offs, and was a true partner to the engineers building her designs.",
+      "Any team would benefit from having Surbhi on board, and I recommend her without hesitation",
+    ],
+    name: "Gerrit Niemeijer",
+    role: "CTO, Ampersand",
+  },
+];
+
 const moreAboutMeTabs = [
   { id: "got-into-design", label: "How I got into design" },
   { id: "idea-to-build", label: "From idea to build" },
@@ -299,35 +312,22 @@ function AboutPage() {
       {/* Testimonials */}
       <section className="mx-auto max-w-[1100px] px-6 md:px-10 py-16 md:py-24">
         <p className="eyebrow mb-8">Testimonials</p>
-        <div className="grid md:grid-cols-3 gap-6 md:gap-8">
-          {[
-            {
-              quote:
-                "Placeholder quote — the kind of thing a colleague or manager would say about working with you.",
-              name: "[Name]",
-              role: "[Role, Company]",
-            },
-            {
-              quote:
-                "Placeholder quote — a second line about how you handle ambiguity, research or handoff.",
-              name: "[Name]",
-              role: "[Role, Company]",
-            },
-            {
-              quote:
-                "Placeholder quote — a third line about the outcome your work produced for the team.",
-              name: "[Name]",
-              role: "[Role, Company]",
-            },
-          ].map((t) => (
+        <div className="grid gap-6 md:gap-8">
+          {testimonials.map((t) => (
             <figure
-              key={t.name + t.role + t.quote}
-              className="flex flex-col border border-border rounded-sm p-6 md:p-8"
+              key={t.name + t.role}
+              className="flex flex-col border border-border rounded-sm p-6 md:p-10"
             >
-              <blockquote className="font-serif text-xl leading-relaxed text-foreground/90">
-                &ldquo;{t.quote}&rdquo;
+              <blockquote className="max-w-[860px] font-serif text-xl leading-relaxed text-foreground/90">
+                {t.paragraphs.map((p, i) => (
+                  <p key={p} className={i > 0 ? "mt-5" : undefined}>
+                    {i === 0 ? "\u201C" : ""}
+                    {p}
+                    {i === t.paragraphs.length - 1 ? "\u201D" : ""}
+                  </p>
+                ))}
               </blockquote>
-              <figcaption className="mt-auto pt-6">
+              <figcaption className="mt-auto pt-8">
                 <div className="rule mb-4" />
                 <p className="font-serif text-lg">{t.name}</p>
                 <p className="text-sm text-foreground/60">{t.role}</p>
