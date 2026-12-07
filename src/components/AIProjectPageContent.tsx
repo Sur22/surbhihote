@@ -170,7 +170,8 @@ export function AIProjectPageContent({ project }: { project: AIProject }) {
               ].map(({ title, url, description }) => (
                 <div
                   key={title}
-                  className="flex flex-col rounded-xl border border-border bg-muted/20 p-6"
+                  id={title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "")}
+                  className="flex flex-col rounded-xl border border-border bg-muted/20 p-6 scroll-mt-24"
                 >
                   <h3 className="font-serif text-xl md:text-2xl text-foreground mt-5 mb-3">
                     {title}

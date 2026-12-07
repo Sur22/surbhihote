@@ -303,7 +303,15 @@ function AboutPage() {
             <div className="max-w-3xl">
               <h3 className="h3 mb-6">Practical AI</h3>
               <p className="whitespace-pre-line text-lg leading-relaxed text-foreground/85">
-                {`Not everything needs AI. It's only worth it when you can measure what it delivers against what it costs. When it does earn its place, I use it to speed up the work, not to make the decisions. I structure the data before I hand it over, check what it tells me against real sources, and keep the judgment calls with me.\n\n\nP.S. - Put guardrails in place before you bring AI into your design process. Here's how I do it →`}
+                {`Not everything needs AI. It's only worth it when you can measure what it delivers against what it costs. When it does earn its place, I use it to speed up the work, not to make the decisions. I structure the data before I hand it over, check what it tells me against real sources, and keep the judgment calls with me.\n\n\nP.S. - Put guardrails in place before you bring AI into your design process. `}
+                <Link
+                  to="/ai/$slug"
+                  params={{ slug: "resources" }}
+                  hash="ai-guardrails-for-design"
+                  className="font-medium text-foreground underline decoration-foreground/25 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent/60"
+                >
+                  Here's how I do it →
+                </Link>
               </p>
             </div>
           </TabsContent>
