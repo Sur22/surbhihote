@@ -298,17 +298,21 @@ function AboutPage() {
             <p className="font-serif text-2xl">+1 713 480 7041</p>
           </a>
           <a href="mailto:surbhihote@gmail.com" className="group border border-border rounded-sm p-6 md:p-8 hover:border-foreground transition-colors">
-            <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center mb-8">
-              <Mail size={18} className="text-muted-foreground" />
+            <div className="flex items-center gap-3 mb-3">
+              <div className="w-12 h-12 shrink-0 rounded-full bg-secondary flex items-center justify-center">
+                <Mail size={18} className="text-muted-foreground" />
+              </div>
+              <p className="eyebrow">Email</p>
             </div>
-            <p className="eyebrow mb-3">Email</p>
             <p className="font-serif text-2xl break-all">surbhihote@gmail.com</p>
           </a>
           <a href="https://www.linkedin.com/in/surbhihote/" target="_blank" rel="noopener noreferrer" className="group border border-border rounded-sm p-6 md:p-8 hover:border-foreground transition-colors">
-            <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center mb-8">
-              <Linkedin size={18} className="text-muted-foreground" />
+            <div className="flex items-center gap-3 mb-3">
+              <div className="w-12 h-12 shrink-0 rounded-full bg-secondary flex items-center justify-center">
+                <Linkedin size={18} className="text-muted-foreground" />
+              </div>
+              <p className="eyebrow">LinkedIn</p>
             </div>
-            <p className="eyebrow mb-3">LinkedIn</p>
             <p className="font-serif text-2xl inline-flex items-center gap-2">Connect with me <span aria-hidden>↗</span></p>
           </a>
         </div>
