@@ -232,7 +232,11 @@ function AboutPage() {
             <div className="max-w-3xl">
               <h3 className="h3 mb-6">Complex systems, small teams, and constraints that are real.</h3>
               <p className="text-lg leading-relaxed text-foreground/85">
-                I do my best work on B2B and enterprise products where the workflow is genuinely complicated and the people using it are experts. Being the sole designer on a problem suits me: close to engineering, in the room with Product and leadership, and accountable for what happens after launch. Research-led work, 0-to-1 products, and systems that have to scale all bring out the best I have.
+                {`• Complex B2B products where several roles share one workflow
+• Data-heavy platforms that need to feel simple
+• Products still taking shape, whether that's 0 to 1 or a full redesign
+• Small teams where design needs an owner, including being the only designer
+• New industries. I learned supply chain and TV advertising from scratch.`}
               </p>
             </div>
           </TabsContent>
