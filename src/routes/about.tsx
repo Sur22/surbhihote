@@ -181,7 +181,7 @@ function AboutPage() {
 
         <div className="grid md:grid-cols-2 gap-x-12 gap-y-10">
           {[
-            { n: "01", t: "Frame the problem", d: "Turn ambiguous business challenges into clear product opportunities." },
+            { n: "01", t: "Frame the problem", d: "Turn ambiguous business challenges into clear product opportunities.Start with the why: the problem, the business metric we want to move, who we're designing for." },
             { n: "02", t: "Find the signal", d: "Combine research, behavioral data, and business context." },
             { n: "03", t: "Align the team", d: "Bring Product, Engineering, leadership, and users into the decision." },
             { n: "04", t: "Design the system", d: "Create scalable workflows rather than isolated screens." },
