@@ -235,7 +235,7 @@ function AboutPage() {
                 The eureka moment, when research, brainstorming and a night's sleep finally turn into a clear answer.
               </p>
               <p className="mt-6 text-lg leading-relaxed text-foreground/85">
-                At Suuchi I coded the front end of the product I was designing, so I design with feasibility in mind. At Ampersand I work with engineers, PMs and QA every day. I prototype in Figma Make, Claude Code, Cursor, Lovable and v0, and I built this site myself.
+                At Suuchi I coded the front end of the product I was designing, so I design with feasibility in mind. At Ampersand I work with engineers, PMs and QA every day. I prototype in Figma Make, Claude Code, Cursor, Lovable etc. and I built this site myself.
               </p>
             </div>
           </TabsContent>
