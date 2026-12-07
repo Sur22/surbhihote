@@ -310,7 +310,7 @@ function AboutPage() {
                   hash="ai-guardrails-for-design"
                   className="font-medium text-foreground underline decoration-foreground/25 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent/60"
                 >
-                  Here's how I do it →
+                  {"\nHere's how I do it →"}
                 </Link>
               </p>
             </div>
