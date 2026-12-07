@@ -260,6 +260,7 @@ function AboutPage() {
 
           <TabsContent value="idea-to-build" className="mt-7">
             <div className="max-w-3xl">
+              <h3 className="h3 mb-6">Building with engineers</h3>
               <p className="text-lg leading-relaxed text-foreground/85">
                 The eureka moment, when research, brainstorming and a night's sleep finally turn into a clear answer.
               </p>
