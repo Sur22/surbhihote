@@ -262,7 +262,7 @@ function AboutPage() {
             <div className="max-w-3xl">
               <h3 className="h3 mb-6">The eureka moment</h3>
               <p className="text-lg leading-relaxed text-foreground/85">
-                I'll brainstorm, dig through the research, sometimes sleep on it, and then I finally find a clear answer. I love digging into research data until real insights come out of it, and I love the product thinking and design strategy that shape where a product goes.
+                I'll brainstorm, dig through the research, sometimes sleep on it, and then I finally find a clear answer at the random time of the day. I love digging into research data until real insights come out of it, and I love the product thinking and design strategy that shape where a product goes.
               </p>
               <h3 className="h3 mt-10 mb-6">Building with engineers</h3>
               <p className="text-lg leading-relaxed text-foreground/85">
