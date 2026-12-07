@@ -121,7 +121,7 @@ const moreAboutMeTabs = [
   { id: "idea-to-build", label: "From idea to build" },
   { id: "best-work", label: "Where I do my best work" },
   { id: "not-a-match", label: "Probably not a match if..." },
-  { id: "take-on-ai", label: "Take on AI" },
+  { id: "take-on-ai", label: "AI" },
   { id: "outside-work", label: "Outside work" },
 ];
 
