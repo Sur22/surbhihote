@@ -260,11 +260,12 @@ function AboutPage() {
 
           <TabsContent value="idea-to-build" className="mt-7">
             <div className="max-w-3xl">
-              <h3 className="h3 mb-6">Building with engineers</h3>
+              <h3 className="h3 mb-6">The eureka moment</h3>
               <p className="text-lg leading-relaxed text-foreground/85">
                 The eureka moment, when research, brainstorming and a night's sleep finally turn into a clear answer.
               </p>
-              <p className="mt-6 text-lg leading-relaxed text-foreground/85">
+              <h3 className="h3 mt-10 mb-6">Building with engineers</h3>
+              <p className="text-lg leading-relaxed text-foreground/85">
                 At Suuchi I coded the front end of the product I was designing, so I design with feasibility in mind. At Ampersand I work with engineers, PMs and QA every day. I prototype in Figma Make, Claude Code, Cursor, Lovable etc. and I built this site myself.
               </p>
             </div>
