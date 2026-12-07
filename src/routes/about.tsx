@@ -159,6 +159,9 @@ function AboutPage() {
         <div className="mb-12">
           <p className="eyebrow mb-4">Approach</p>
           <h2 className="font-serif" style={{ fontSize: '62px' }}>{"\n"}</h2>
+          <p className="text-base md:text-lg leading-relaxed text-foreground/70 max-w-2xl">
+            Placeholder paragraph — a short line about how you approach design work.
+          </p>
         </div>
 
         <div className="grid md:grid-cols-2 gap-x-12 gap-y-10">
