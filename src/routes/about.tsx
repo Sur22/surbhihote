@@ -4,7 +4,7 @@ import Autoplay from "embla-carousel-autoplay";
 import { Phone, Mail, Linkedin, Download, Camera, UtensilsCrossed, Coffee, Footprints, GraduationCap, HeartHandshake } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
-import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
+import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext, CarouselDots } from "@/components/ui/carousel";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import portrait from "@/assets/about-portrait.jpg";
 import g7 from "@/assets/gallery-7.jpg";
@@ -328,29 +328,35 @@ function AboutPage() {
       {/* Testimonials */}
       <section className="mx-auto max-w-[1100px] px-6 md:px-10 py-16 md:py-24">
         <p className="eyebrow mb-8">Testimonials</p>
-        <div className="grid gap-6 md:gap-8">
-          {testimonials.map((t) => (
-            <figure
-              key={t.name + t.role}
-              className="flex flex-col border border-border rounded-sm p-6 md:p-10"
-            >
-              <blockquote className="max-w-[860px] font-serif text-xl leading-relaxed text-foreground/90">
-                {t.paragraphs.map((p, i) => (
-                  <p key={p} className={i > 0 ? "mt-5" : undefined}>
-                    {i === 0 ? "\u201C" : ""}
-                    {p}
-                    {i === t.paragraphs.length - 1 ? "\u201D" : ""}
-                  </p>
-                ))}
-              </blockquote>
-              <figcaption className="mt-auto pt-8">
-                <div className="rule mb-4" />
-                <p className="font-serif text-lg">{t.name}</p>
-                <p className="text-sm text-foreground/60">{t.role}</p>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
+        <Carousel opts={{ loop: true }} className="relative">
+          <CarouselContent>
+            {testimonials.map((t) => (
+              <CarouselItem key={t.name + t.role}>
+                <figure className="flex h-full flex-col border border-border rounded-sm p-6 md:p-10">
+                  <blockquote className="max-w-[860px] font-serif text-xl leading-relaxed text-foreground/90">
+                    {t.paragraphs.map((p, i) => (
+                      <p key={p} className={i > 0 ? "mt-5" : undefined}>
+                        {i === 0 ? "\u201C" : ""}
+                        {p}
+                        {i === t.paragraphs.length - 1 ? "\u201D" : ""}
+                      </p>
+                    ))}
+                  </blockquote>
+                  <figcaption className="mt-auto pt-8">
+                    <div className="rule mb-4" />
+                    <p className="font-serif text-lg">{t.name}</p>
+                    <p className="text-sm text-foreground/60">{t.role}</p>
+                  </figcaption>
+                </figure>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <div className="mt-8 flex items-center justify-center gap-3">
+            <CarouselPrevious className="static h-9 w-9 translate-y-0" />
+            <CarouselDots className="mt-0" />
+            <CarouselNext className="static h-9 w-9 translate-y-0" />
+          </div>
+        </Carousel>
       </section>
 
       <div className="mx-auto max-w-[1100px] px-6 md:px-10"><div className="rule" /></div>
