@@ -270,7 +270,7 @@ function AboutPage() {
                 { t: "Tea, always", d: "An even bigger tea lover. Conversations go better over a cup, and it is the reason I know the tea shops near me.", icon: Coffee },
                 { t: "New York on foot", d: "I would rather walk than ride when the distance allows. It is how I learned the city and how I still find my way.", icon: Footprints },
                 { t: "Behind the camera", d: "I shoot the city at odd hours: subway platforms, rooftops, the ten minutes before sunset.", icon: Camera },
-                { t: "Food first", d: "I'm a big foodie. I believe you only really know a country once you've explored its regional food. I take my research seriously.", icon: UtensilsCrossed },
+                { t: "Food first", d: "I'm a big foodie and love cooking. I believe you only really know a country once you've explored its regional food. I take my research seriously.", icon: UtensilsCrossed },
               ].map((item) => {
                 const Icon = item.icon;
                 return (
