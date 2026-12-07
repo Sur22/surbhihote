@@ -125,7 +125,12 @@ function AboutPage() {
                 For me, it's all about creating tangible value and outcomes that stick. I am a curious creative who likes to explore and learn about what could be and a critical thinker who likes to evaluate what works best for now and the applicable steps needed to move forward. Through my work, I want to help create useful, engaging, and intuitive solutions that help people improve their lives.
               </p>
             </div>
-            <div className="mt-10">
+            <div className="mt-10 flex flex-wrap items-center gap-4">
+              <Button asChild size="lg">
+                <Link to="/" hash="case-studies">
+                  See my work
+                </Link>
+              </Button>
               <Button asChild variant="outline" size="lg">
                 <a href="https://docs.google.com/document/d/18LdfBEqmdi4HAGj1VbHkW_BTY7UHecJ5/edit?usp=sharing&ouid=115603348250759583791&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer">
                   <Download className="mr-2 h-4 w-4" />
