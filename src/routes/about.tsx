@@ -301,9 +301,9 @@ function AboutPage() {
 
           <TabsContent value="take-on-ai" className="mt-7">
             <div className="max-w-3xl">
-              <h3 className="h3 mb-6">I treat AI as a research and prototyping partner, not a shortcut.</h3>
+              <h3 className="h3 mb-6">My take on AI</h3>
               <p className="text-lg leading-relaxed text-foreground/85">
-                I use AI to widen the field of what I can try: synthesising survey and interview data into themes, generating copy and layout options, and building working prototypes fast enough to put in front of real users. I decide what is worth keeping, and I verify the output against the evidence before it shapes a design.
+                Not everything needs AI. It's only worth it when you can measure what it delivers against what it costs. When it does earn its place, I use it to speed up the work, not to make the decisions. I structure the data before I hand it over, check what it tells me against real sources, and keep the judgment calls with me.
               </p>
             </div>
           </TabsContent>
