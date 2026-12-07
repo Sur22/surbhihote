@@ -296,6 +296,49 @@ function AboutPage() {
 
       <div className="mx-auto max-w-[1100px] px-6 md:px-10"><div className="rule" /></div>
 
+      {/* Testimonials */}
+      <section className="mx-auto max-w-[1100px] px-6 md:px-10 py-16 md:py-24">
+        <p className="eyebrow mb-8">Testimonials</p>
+        <div className="grid md:grid-cols-3 gap-6 md:gap-8">
+          {[
+            {
+              quote:
+                "Placeholder quote — the kind of thing a colleague or manager would say about working with you.",
+              name: "[Name]",
+              role: "[Role, Company]",
+            },
+            {
+              quote:
+                "Placeholder quote — a second line about how you handle ambiguity, research or handoff.",
+              name: "[Name]",
+              role: "[Role, Company]",
+            },
+            {
+              quote:
+                "Placeholder quote — a third line about the outcome your work produced for the team.",
+              name: "[Name]",
+              role: "[Role, Company]",
+            },
+          ].map((t) => (
+            <figure
+              key={t.name + t.role + t.quote}
+              className="flex flex-col border border-border rounded-sm p-6 md:p-8"
+            >
+              <blockquote className="font-serif text-xl leading-relaxed text-foreground/90">
+                &ldquo;{t.quote}&rdquo;
+              </blockquote>
+              <figcaption className="mt-auto pt-6">
+                <div className="rule mb-4" />
+                <p className="font-serif text-lg">{t.name}</p>
+                <p className="text-sm text-foreground/60">{t.role}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-[1100px] px-6 md:px-10"><div className="rule" /></div>
+
       {/* Clients */}
       <section className="mx-auto max-w-[1100px] px-6 md:px-10 py-16 md:py-24">
         <div className="flex flex-col gap-8 md:gap-10">
