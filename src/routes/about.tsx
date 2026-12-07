@@ -5,6 +5,7 @@ import { Phone, Mail, Linkedin, Download, Camera, UtensilsCrossed, Coffee, Footp
 import { SiteLayout } from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
 import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import portrait from "@/assets/about-portrait.jpg";
 import g7 from "@/assets/gallery-7.jpg";
 import g8 from "@/assets/gallery-8.webp";
@@ -85,6 +86,15 @@ const services = [
   { n: "05", t: "Data Driven Design", d: "My design decisions are informed by research and numbers rather than depending on just assumptions.I see the pattern in the data which helps the product and users." },
   { n: "06", t: "AI Forward Design", d: "I embrace and adapt quickly to the changing technology and to the environment.I integrated AI in design process involving,Research, Writing, Prototyping, Testing and subsequent Design Iterations keeping human judgment at the center." },
 ];
+
+const moreAboutMeTabs = [
+  { id: "got-into-design", label: "How I got into design" },
+  { id: "best-work", label: "Where I do my best work" },
+  { id: "not-a-match", label: "Probably not a match if..." },
+  { id: "outside-work", label: "Outside work" },
+];
+
+const moreAboutMeTabClass = "min-h-10 whitespace-normal rounded-sm border border-border px-4 py-3 text-foreground data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-none";
 
 function AboutPage() {
   const autoplay = useRef(Autoplay({ delay: 2500, stopOnInteraction: false, stopOnMouseEnter: true }));
@@ -196,32 +206,73 @@ function AboutPage() {
         <div className="mb-12">
           <p className="eyebrow mb-4">More about me</p>
           <h2 className="font-serif" style={{ fontSize: '62px' }}>{"\n"}</h2>
-          <p className="text-base md:text-lg leading-relaxed text-foreground/70 max-w-2xl">
-            A few things that fill the rest of my week.
-          </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-x-12 gap-y-10">
-          {[
-            { t: "Behind the camera", d: "I shoot the city at odd hours: subway platforms, rooftops, the ten minutes before sunset.", icon: Camera },
-            { t: "Food first", d: "A neighbourhood only feels familiar once I know where to eat. I keep a running list and go back to test the good places.", icon: UtensilsCrossed },
-            { t: "Tea, always", d: "Conversations go better over a cup. It is the default offer at home and the reason I know the tea shops near me.", icon: Coffee },
-            { t: "New York on foot", d: "I would rather walk than ride when the distance allows. It is how I learned the city and how I still find my way.", icon: Footprints },
-            { t: "The long weekend", d: "When I can, I take the long weekend and go somewhere I have never been, usually with a camera and no fixed plan.", icon: Plane },
-            { t: "Books left open", d: "I am usually in the middle of two or three at once: design, technology, or something that has nothing to do with either.", icon: BookOpen },
-          ].map((item) => {
-            const Icon = item.icon;
-            return (
-              <div key={item.t} className="flex gap-5">
-                <Icon size={26} strokeWidth={1.5} className="text-accent shrink-0 mt-1" aria-hidden />
-                <div>
-                  <h3 className="font-serif text-2xl mb-2">{item.t}</h3>
-                  <p className="text-base leading-relaxed text-foreground/75">{item.d}</p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+        <Tabs defaultValue="got-into-design">
+          <div className="border-b border-border pb-4">
+            <TabsList aria-label="More about me" className="h-auto w-full flex flex-wrap justify-start gap-2 rounded-none bg-transparent p-0">
+              {moreAboutMeTabs.map((tab) => (
+                <TabsTrigger key={tab.id} value={tab.id} className={moreAboutMeTabClass}>
+                  {tab.label}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </div>
+
+          <TabsContent value="got-into-design" className="mt-7">
+            <div className="max-w-3xl">
+              <h3 className="h3 mb-6">I started as a developer and followed the question before the code.</h3>
+              <p className="text-lg leading-relaxed text-foreground/85">
+                I studied Information Technology Engineering and began my career writing software. What kept pulling me was not the implementation but the decision before it: what should this thing do, and for whom. A Master's in Computer Science kept the technical side comfortable, and design became the place where both halves of that curiosity could be used at once. Eight years later I am still answering the same question, only further upstream.
+              </p>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="best-work" className="mt-7">
+            <div className="max-w-3xl">
+              <h3 className="h3 mb-6">Complex systems, small teams, and constraints that are real.</h3>
+              <p className="text-lg leading-relaxed text-foreground/85">
+                I do my best work on B2B and enterprise products where the workflow is genuinely complicated and the people using it are experts. Being the sole designer on a problem suits me: close to engineering, in the room with Product and leadership, and accountable for what happens after launch. Research-led work, 0-to-1 products, and systems that have to scale all bring out the best I have.
+              </p>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="not-a-match" className="mt-7">
+            <div className="max-w-3xl">
+              <h3 className="h3 mb-6">It is worth being honest about the fit.</h3>
+              <p className="text-lg leading-relaxed text-foreground/85">
+                If the work is mostly visual polish on a spec someone else has already fixed, I am probably not the right designer for it. The same goes for teams where research is a formality rather than an input, or where design is expected to hand off and disappear. I also do not do well where feedback is personal instead of about the problem.
+              </p>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="outside-work" className="mt-7">
+            <p className="mb-10 max-w-2xl text-base md:text-lg leading-relaxed text-foreground/70">
+              A few things that fill the rest of my week.
+            </p>
+            <div className="grid md:grid-cols-2 gap-x-12 gap-y-10">
+              {[
+                { t: "Behind the camera", d: "I shoot the city at odd hours: subway platforms, rooftops, the ten minutes before sunset.", icon: Camera },
+                { t: "Food first", d: "A neighbourhood only feels familiar once I know where to eat. I keep a running list and go back to test the good places.", icon: UtensilsCrossed },
+                { t: "Tea, always", d: "Conversations go better over a cup. It is the default offer at home and the reason I know the tea shops near me.", icon: Coffee },
+                { t: "New York on foot", d: "I would rather walk than ride when the distance allows. It is how I learned the city and how I still find my way.", icon: Footprints },
+                { t: "The long weekend", d: "When I can, I take the long weekend and go somewhere I have never been, usually with a camera and no fixed plan.", icon: Plane },
+                { t: "Books left open", d: "I am usually in the middle of two or three at once: design, technology, or something that has nothing to do with either.", icon: BookOpen },
+              ].map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div key={item.t} className="flex gap-5">
+                    <Icon size={26} strokeWidth={1.5} className="text-accent shrink-0 mt-1" aria-hidden />
+                    <div>
+                      <h3 className="font-serif text-2xl mb-2">{item.t}</h3>
+                      <p className="text-base leading-relaxed text-foreground/75">{item.d}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </TabsContent>
+        </Tabs>
       </section>
 
       <div className="mx-auto max-w-[1100px] px-6 md:px-10"><div className="rule" /></div>
