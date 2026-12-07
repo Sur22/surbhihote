@@ -89,6 +89,7 @@ const services = [
 
 const moreAboutMeTabs = [
   { id: "got-into-design", label: "How I got into design" },
+  { id: "idea-to-build", label: "From idea to build" },
   { id: "best-work", label: "Where I do my best work" },
   { id: "not-a-match", label: "Probably not a match if..." },
   { id: "outside-work", label: "Outside work" },
@@ -224,6 +225,17 @@ function AboutPage() {
               <h3 className="h3 mb-6">I started as a developer and followed the question before the code.</h3>
               <p className="text-lg leading-relaxed text-foreground/85">
                 I was always drawing, painting or taking photos as a kid. After studying engineering and working as a developer, I found design was where my technical and creative sides finally fit together. I used to write the code. Now I'm the designer asking engineers to move something two pixels to the left. I understand both sides of that conversation.
+              </p>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="idea-to-build" className="mt-7">
+            <div className="max-w-3xl">
+              <p className="text-lg leading-relaxed text-foreground/85">
+                The eureka moment, when research, brainstorming and a night's sleep finally turn into a clear answer.
+              </p>
+              <p className="mt-6 text-lg leading-relaxed text-foreground/85">
+                At Suuchi I coded the front end of the product I was designing, so I design with feasibility in mind. At Ampersand I work with engineers, PMs and QA every day. I prototype in Figma Make, Claude Code, Cursor, Lovable and v0, and I built this site myself.
               </p>
             </div>
           </TabsContent>
