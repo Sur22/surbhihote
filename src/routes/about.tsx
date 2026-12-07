@@ -98,6 +98,22 @@ const testimonials = [
     name: "Gerrit Niemeijer",
     role: "CTO, Ampersand",
   },
+  {
+    paragraphs: [
+      "I’ve had the pleasure of working with Surbhi for five years. She is a highly dependable designer who brings a strong focus on user needs to every project. She understands complex workflows, turns requirements into clear and effective designs, and consistently delivers excellent work under tight deadlines. Her attention to detail and commitment to the team make her an invaluable partner.",
+      "Surbhi also brings genuine thoughtfulness to the people she works with. She pays attention to how her colleagues are doing and takes the time to offer support and encouragement when it matters.",
+    ],
+    name: "Kyle Hustek",
+    role: "Sr. Product Manager, Ampersand",
+  },
+  {
+    paragraphs: [
+      "I worked with Surbhi at Suuchi Inc.",
+      "Surbhi was an exceptionally collaborative design partner who understood both user workflows and technical constraints. She worked closely with engineering throughout the process from prototypes and handoff through implementation and release to ensure designs were feasible, clear, and high quality. Her reusable patterns and design-system contributions improved consistency across our web and mobile product. I would be happy to work with her again.She would be a great asset to any team she works with.",
+    ],
+    name: "Sweta Bhatt",
+    role: "Sr Software Engineer | Software Engineering Manager, Suuchi Inc.",
+  },
 ];
 
 const moreAboutMeTabs = [
