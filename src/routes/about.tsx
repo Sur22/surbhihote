@@ -279,7 +279,7 @@ function AboutPage() {
                 {`• Complex B2B products where several roles share one workflow
 • Data-heavy platforms that need to feel simple
 • Products still taking shape, whether that's 0 to 1 or a full redesign
-• Small teams where design needs an owner, including being the only designer
+• Collaborative teams. I work closely with PMs, engineers, QA, sales and leadership to get things built.
 • New industries. I learned supply chain and TV advertising from scratch.`}
               </p>
             </div>
