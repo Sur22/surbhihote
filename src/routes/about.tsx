@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useRef } from "react";
 import Autoplay from "embla-carousel-autoplay";
-import { Phone, Mail, Linkedin, Download, Camera, UtensilsCrossed, Coffee, Footprints, Plane, BookOpen, GraduationCap, HeartHandshake } from "lucide-react";
+import { Phone, Mail, Linkedin, Download, Camera, UtensilsCrossed, Coffee, Footprints, GraduationCap, HeartHandshake } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
 import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
@@ -269,8 +269,6 @@ function AboutPage() {
                 { t: "Food first", d: "I'm a big foodie. I believe you only really know a country once you've explored its regional food. I take my research seriously.", icon: UtensilsCrossed },
                 { t: "Tea, always", d: "An even bigger tea lover. Conversations go better over a cup, and it is the reason I know the tea shops near me.", icon: Coffee },
                 { t: "New York on foot", d: "I would rather walk than ride when the distance allows. It is how I learned the city and how I still find my way.", icon: Footprints },
-                { t: "The long weekend", d: "When I can, I take the long weekend and go somewhere I have never been, usually with a camera and no fixed plan.", icon: Plane },
-                { t: "Books left open", d: "I am usually in the middle of two or three at once: design, technology, or something that has nothing to do with either.", icon: BookOpen },
                 { t: "Mentoring", d: "I mentor early-career designers, design students and career changers.", icon: GraduationCap },
                 { t: "Volunteering", d: "I've volunteered with Make A Difference (Non-profit), teaching under privileged children.", icon: HeartHandshake },
               ].map((item) => {
