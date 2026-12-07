@@ -121,6 +121,7 @@ const moreAboutMeTabs = [
   { id: "idea-to-build", label: "From idea to build" },
   { id: "best-work", label: "Where I do my best work" },
   { id: "not-a-match", label: "Probably not a match if..." },
+  { id: "take-on-ai", label: "Take on AI" },
   { id: "outside-work", label: "Outside work" },
 ];
 
@@ -294,6 +295,15 @@ function AboutPage() {
 • Design gets called in at the end to "make it look nice"
 • Research gets skipped because "we already know what users want"
 • Success means shipping features, not solving problems`}
+              </p>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="take-on-ai" className="mt-7">
+            <div className="max-w-3xl">
+              <h3 className="h3 mb-6">I treat AI as a research and prototyping partner, not a shortcut.</h3>
+              <p className="text-lg leading-relaxed text-foreground/85">
+                I use AI to widen the field of what I can try: synthesising survey and interview data into themes, generating copy and layout options, and building working prototypes fast enough to put in front of real users. I decide what is worth keeping, and I verify the output against the evidence before it shapes a design.
               </p>
             </div>
           </TabsContent>
