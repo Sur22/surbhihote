@@ -243,7 +243,7 @@ function AboutPage() {
           <TabsContent value="best-work" className="mt-7">
             <div className="max-w-3xl">
               <h3 className="h3 mb-6">Complex systems, small teams, and constraints that are real.</h3>
-              <p className="text-lg leading-relaxed text-foreground/85">
+              <p className="whitespace-pre-line text-lg leading-relaxed text-foreground/85">
                 {`• Complex B2B products where several roles share one workflow
 • Data-heavy platforms that need to feel simple
 • Products still taking shape, whether that's 0 to 1 or a full redesign
@@ -256,17 +256,13 @@ function AboutPage() {
           <TabsContent value="not-a-match" className="mt-7">
             <div className="max-w-3xl">
               <h3 className="h3 mb-6">It is worth being honest about the fit.</h3>
-              <p className="text-lg leading-relaxed text-foreground/85">
+              <p className="whitespace-pre-line text-lg leading-relaxed text-foreground/85">
                 {`• Teams only talk to each other through tickets
 • Decisions are made by who's loudest in the room
 • Being right matters more than getting it right
 • Design gets called in at the end to "make it look nice"
 • Research gets skipped because "we already know what users want"
-• Success means shipping features, not solving problems
-
-
-
-`}
+• Success means shipping features, not solving problems`}
               </p>
             </div>
           </TabsContent>
