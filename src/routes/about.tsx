@@ -245,7 +245,16 @@ function AboutPage() {
             <div className="max-w-3xl">
               <h3 className="h3 mb-6">It is worth being honest about the fit.</h3>
               <p className="text-lg leading-relaxed text-foreground/85">
-                If the work is mostly visual polish on a spec someone else has already fixed, I am probably not the right designer for it. The same goes for teams where research is a formality rather than an input, or where design is expected to hand off and disappear. I also do not do well where feedback is personal instead of about the problem.
+                {`• Teams only talk to each other through tickets
+• Decisions are made by who's loudest in the room
+• Being right matters more than getting it right
+• Design gets called in at the end to "make it look nice"
+• Research gets skipped because "we already know what users want"
+• Success means shipping features, not solving problems
+
+
+
+`}
               </p>
             </div>
           </TabsContent>
