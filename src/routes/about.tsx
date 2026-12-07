@@ -82,7 +82,7 @@ const services = [
   { n: "01", t: "Systems-Level Thinking", d: "I don't just design screens; I design scalable systems that bridge the gap between technical complexity and user needs." },
   { n: "02", t: "Absolute Learner", d: "My endless curiosity of learning about design, new technology, business, different perspective, anything and everything which interests me, I try to learn about it." },
   { n: "03", t: "Outcome-Driven", d: "Focusing on tangible business and user outcomes over mere outputs, ensuring design directly contributes to success." },
-  { n: "04", t: "Technical Grounding", d: "My background in Information Technology Engineering and Master's In Computer Science ensures designs are not only beautiful but also technically robust and feasible." },
+  { n: "04", t: "Technical Grounding", d: "My background in Information Technology Engineering and Master's in Computer Science ensures designs are not only beautiful but also technically robust and feasible." },
   { n: "05", t: "Data Driven Design", d: "My design decisions are informed by research and numbers rather than depending on just assumptions.I see the pattern in the data which helps the product and users." },
   { n: "06", t: "AI Forward Design", d: "I embrace and adapt quickly to the changing technology and to the environment.I integrated AI in design process involving,Research, Writing, Prototyping, Testing and subsequent Design Iterations keeping human judgment at the center." },
 ];
