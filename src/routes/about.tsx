@@ -205,7 +205,7 @@ function AboutPage() {
         <div className="mb-12">
           <p className="eyebrow mb-4">Approach</p>
           <h2 className="font-serif" style={{ fontSize: '62px' }}>{"\n"}</h2>
-          <p className="text-base md:text-lg leading-relaxed text-foreground/70 max-w-2xl">
+          <p className="text-base leading-relaxed text-foreground/75 max-w-2xl">
             My values show up in how I work. Every problem is different, so I adapt these steps to fit it.
           </p>
         </div>
