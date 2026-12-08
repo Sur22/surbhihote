@@ -90,16 +90,6 @@ const services = [
 const testimonials = [
   {
     paragraphs: [
-      "I had the pleasure of having Surbhi in my engineering organization at Ampersand, where she was the sole UX designer on our AND platform. Surbhi owned design end to end, from user research all the way through implementation, and she did it with real ownership.",
-      "What stood out most was the impact of her research. Her findings showed that platform stability was hurting the customer experience, which led to the formation of our Stability Taskforce and helped improve the AND platform’s NPS score. That is UX research changing what the organization chose to work on.",
-      "Surbhi also worked closely with our engineering and QA teams every day. She understood technical constraints, was pragmatic about trade-offs, and was a true partner to the engineers building her designs.",
-      "Any team would benefit from having Surbhi on board, and I recommend her without hesitation",
-    ],
-    name: "Gerrit Niemeijer",
-    role: "CTO, Ampersand",
-  },
-  {
-    paragraphs: [
       "I’ve had the pleasure of working with Surbhi for five years. She is a highly dependable designer who brings a strong focus on user needs to every project. She understands complex workflows, turns requirements into clear and effective designs, and consistently delivers excellent work under tight deadlines. Her attention to detail and commitment to the team make her an invaluable partner.",
       "Surbhi also brings genuine thoughtfulness to the people she works with. She pays attention to how her colleagues are doing and takes the time to offer support and encouragement when it matters.",
     ],
@@ -113,6 +103,16 @@ const testimonials = [
     ],
     name: "Sweta Bhatt",
     role: "Sr Software Engineer | Software Engineering Manager, Suuchi Inc.",
+  },
+  {
+    paragraphs: [
+      "I had the pleasure of having Surbhi in my engineering organization at Ampersand, where she was the sole UX designer on our AND platform. Surbhi owned design end to end, from user research all the way through implementation, and she did it with real ownership.",
+      "What stood out most was the impact of her research. Her findings showed that platform stability was hurting the customer experience, which led to the formation of our Stability Taskforce and helped improve the AND platform’s NPS score. That is UX research changing what the organization chose to work on.",
+      "Surbhi also worked closely with our engineering and QA teams every day. She understood technical constraints, was pragmatic about trade-offs, and was a true partner to the engineers building her designs.",
+      "Any team would benefit from having Surbhi on board, and I recommend her without hesitation",
+    ],
+    name: "Gerrit Niemeijer",
+    role: "CTO, Ampersand",
   },
 ];
 
