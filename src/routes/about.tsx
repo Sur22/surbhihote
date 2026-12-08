@@ -102,7 +102,7 @@ const testimonials = [
       "Surbhi was an exceptionally collaborative design partner who understood both user workflows and technical constraints. She worked closely with engineering throughout the process from prototypes and handoff through implementation and release to ensure designs were feasible, clear, and high quality. Her reusable patterns and design-system contributions improved consistency across our web and mobile product. I would be happy to work with her again.She would be a great asset to any team she works with.",
     ],
     name: "Sweta Bhatt",
-    role: "Sr Software Engineer | Software Engineering Manager, Suuchi Inc.",
+    role: "Sr. Software Engineer | Software Engineering Manager, Suuchi Inc.",
   },
   {
     paragraphs: [
