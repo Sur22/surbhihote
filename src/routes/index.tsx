@@ -628,7 +628,7 @@ function IndexPage() {
             to="/work/atlas2"
             className="text-sm text-muted-foreground underline underline-offset-4 decoration-foreground/30 hover:text-foreground hover:decoration-foreground transition-colors"
           >
-            Notifications Management (copy)
+            {"\n"}
           </Link>
         </div>
 
