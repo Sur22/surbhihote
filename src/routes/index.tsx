@@ -45,13 +45,9 @@ function CaseStudyArtwork({
   const compact = i !== 0;
   /* Restore each compact circle's established size and position. The card
      itself clips them, so nothing shows outside the card's own edge. */
-  const compactScale = c.slug === "solace" ? 1.1178 : c.slug === "atlas" ? 1.188 : 0.8;
+  const compactScale = c.slug === "solace" ? 1.1178 : c.slug === "atlas" ? 1.08 : 0.8;
   const drop = c.slug === "atlas" ? 17 : 0;
-  const nudge = c.slug === "atlas" ? -5 : c.slug === "solace" ? 80 : 0;
-  /* Below the md breakpoint the Notifications disc keeps its earlier size: the
-     10% growth is a desktop-only change, so the wider circle never gets cut by
-     the narrower card's own edges on a phone. */
-  const mobileScale = c.slug === "atlas" ? 1.08 : compactScale;
+  const nudge = c.slug === "atlas" ? -20 : c.slug === "solace" ? 80 : 0;
   const discStyle = compact
     ? {
         left: `calc(50% + ${nudge}px)`,
@@ -77,7 +73,7 @@ function CaseStudyArtwork({
   const mobileDisc = {
     left: "50%",
     top: `calc(50% + ${drop}px)`,
-    transform: `translate(-50%, -50%) scale(${compact ? mobileScale : 0.8})`,
+    transform: `translate(-50%, -50%) scale(${compact ? compactScale : 0.8})`,
     ...(c.slug === "solace" ? {
       top: "auto",
       /* The same 25px lift as the desktop disc. */
