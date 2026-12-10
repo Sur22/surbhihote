@@ -656,21 +656,18 @@ html:not(.dark) :is(.study-neutral-img-bg .bg-secondary, .ai-card.bg-secondary, 
   }
 }
 
-/* Hairline outline for the two compact case-study cards, plus the measure their
-   titles' `cqi` sizing reads against. The default rule is too faint against the
-   page, so this mixes the theme's ink instead — it darkens on light paper and
-   lightens on dark paper, with no extra variant. */
+/* Measure for the two compact case-study cards' titles: the card is the
+   container their `cqi` sizing reads against. The hairline outline these
+   classes once drew is gone — the cards now wear .study-card-shadow. */
 .study-card-outline {
   container-type: inline-size;
-  border-color: color-mix(in srgb, var(--ink) 26%, transparent);
 }
 
 /* On phones the wide card takes the compact cards' shape, so it needs the same
-   hairline and the same measure for its title to size against. */
+   measure for its title to size against. */
 @media (max-width: 767px) {
   .study-card-outline-mobile {
     container-type: inline-size;
-    border-color: color-mix(in srgb, var(--ink) 26%, transparent);
   }
 }
 

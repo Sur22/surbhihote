@@ -225,7 +225,7 @@ function CaseStudyItem({ c, i }: { c: (typeof caseStudies)[number]; i: number })
       <Link
         to="/work/$slug"
         params={{ slug: CARD_TARGET[c.slug] ?? c.slug }}
-        className={`group relative overflow-hidden rounded-[var(--radius-xl)] border study-card-surface study-card-shadow ${
+        className={`group relative overflow-hidden rounded-[var(--radius-xl)] study-card-surface study-card-shadow ${
           wide
             ? "block study-card-outline-mobile md:grid md:grid-cols-12 md:gap-12 md:items-center md:p-12"
             : "study-card-outline block h-full"
