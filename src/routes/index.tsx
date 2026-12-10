@@ -43,34 +43,15 @@ function CaseStudyArtwork({
   /* One geometry shared by the frosted disc and the hollow ring behind it, so
      both circles stay the same size and sit in exactly the same place. */
   const compact = i !== 0;
-  /* The wide card keeps its original disc geometry; the two compact cards share
-     one centered disc so both cards read as the same size and shape. The
-     notifications disc grew 35% from 0.8 to match the Tech Pack disc. */
-  const compactScale = c.slug === "solace" ? 1.242 : c.slug === "atlas" ? 1.08 : 0.8;
-  /* The Notifications circle drops past the line where the colour ends: 12px
-     lands its lowest point on the line, plus a further 15px the user asked for
-     so the visible curve meets the line beside the phone. */
-  const drop = c.slug === "atlas" ? 27 : 0;
-  /* Horizontal offset of the frosted circle from the card's centre line, from
-     the md breakpoint up: Notifications sits 20px left, Tech Pack 45px right.
-     On phones the circle is wider than the card, so shifting it would slice its
-     edge flat against the trim; there both stay centred. */
-  const nudge = c.slug === "atlas" ? -20 : c.slug === "solace" ? 80 : 0;
+  /* Both compact circles stay centred and slightly smaller than their picture
+     area, leaving enough clearance for the complete circle and its soft edge
+     to remain visible instead of being clipped by the artwork frame. */
+  const compactScale = compact ? 0.9 : 0.8;
   const discStyle = compact
     ? {
-        left: `calc(50% + ${nudge}px)`,
-        top: `calc(50% + ${drop}px)`,
+        left: "50%",
+        top: "50%",
         transform: `translate(-50%, -50%) scale(${compactScale})`,
-        ...(c.slug === "solace" ? {
-          /* The Tech Pack circle is pinned to the tinted band's top-right
-             corner: its right edge touches the band's right edge and its top
-             edge the band's top edge; the overflow trim clips whatever hangs
-             past the band's other edges. */
-          left: "100%",
-          top: 0,
-          transform: `translate(-100%, 0) scale(${compactScale})`,
-          transformOrigin: "top right",
-        } : {}),
       }
     : {
         left: 0,
@@ -82,14 +63,8 @@ function CaseStudyArtwork({
      wide card's picture sits in the same frame as the other two. */
   const mobileDisc = {
     left: "50%",
-    top: `calc(50% + ${drop}px)`,
-    transform: `translate(-50%, -50%) scale(${compact ? compactScale : 0.8})`,
-    ...(c.slug === "solace" ? {
-      top: "auto",
-      bottom: "-24px",
-      transform: `translateX(-50%) scale(${compactScale})`,
-      transformOrigin: "bottom center",
-    } : {}),
+    top: "50%",
+    transform: `translate(-50%, -50%) scale(${compactScale})`,
   };
   const circles = (
     <>
@@ -118,9 +93,8 @@ function CaseStudyArtwork({
   return (
     <div className="relative h-full">
       {c.slug === "atlas" || c.slug === "solace" ? (
-        /* The Notifications circle hangs below the colour line, so it is
-           trimmed exactly at that line (the panel's 24px padding edge) and
-           never spills into the text half. */
+        /* The artwork frame sits behind the mockup; the centred circles are
+           sized to fit wholly inside it at every breakpoint. */
         <div aria-hidden="true" className="pointer-events-none absolute -inset-6 overflow-hidden">
           <div className="absolute inset-6">{circles}</div>
         </div>
