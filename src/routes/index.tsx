@@ -43,15 +43,22 @@ function CaseStudyArtwork({
   /* One geometry shared by the frosted disc and the hollow ring behind it, so
      both circles stay the same size and sit in exactly the same place. */
   const compact = i !== 0;
-  /* Both compact circles stay centred and slightly smaller than their picture
-     area, leaving enough clearance for the complete circle and its soft edge
-     to remain visible instead of being clipped by the artwork frame. */
-  const compactScale = compact ? 0.9 : 0.8;
+  /* Restore each compact circle's established size and position. The artwork
+     frame no longer clips them, so the full circles show without shrinking. */
+  const compactScale = c.slug === "solace" ? 1.242 : c.slug === "atlas" ? 1.08 : 0.8;
+  const drop = c.slug === "atlas" ? 27 : 0;
+  const nudge = c.slug === "atlas" ? -20 : c.slug === "solace" ? 80 : 0;
   const discStyle = compact
     ? {
-        left: "50%",
-        top: "50%",
+        left: `calc(50% + ${nudge}px)`,
+        top: `calc(50% + ${drop}px)`,
         transform: `translate(-50%, -50%) scale(${compactScale})`,
+        ...(c.slug === "solace" ? {
+          left: "100%",
+          top: 0,
+          transform: `translate(-100%, 0) scale(${compactScale})`,
+          transformOrigin: "top right",
+        } : {}),
       }
     : {
         left: 0,
@@ -59,12 +66,18 @@ function CaseStudyArtwork({
            left than the original -33.6px, as the user asked. */
         transform: "translate(-48.6px, -50%) scale(0.91)",
       };
-  /* Below the md breakpoint all three cards share one centered disc, so the
-     wide card's picture sits in the same frame as the other two. */
+  /* Below the md breakpoint all three cards share their established disc
+     geometry; only the clipping changes, never the circle's size. */
   const mobileDisc = {
     left: "50%",
-    top: "50%",
-    transform: `translate(-50%, -50%) scale(${compactScale})`,
+    top: `calc(50% + ${drop}px)`,
+    transform: `translate(-50%, -50%) scale(${compact ? compactScale : 0.8})`,
+    ...(c.slug === "solace" ? {
+      top: "auto",
+      bottom: "-24px",
+      transform: `translateX(-50%) scale(${compactScale})`,
+      transformOrigin: "bottom center",
+    } : {}),
   };
   const circles = (
     <>
@@ -93,9 +106,10 @@ function CaseStudyArtwork({
   return (
     <div className="relative h-full">
       {c.slug === "atlas" || c.slug === "solace" ? (
-        /* The artwork frame sits behind the mockup; the centred circles are
-           sized to fit wholly inside it at every breakpoint. */
-        <div aria-hidden="true" className="pointer-events-none absolute -inset-6 overflow-hidden">
+        /* Keep the established circle dimensions and let the complete discs
+           extend into the existing space below the artwork instead of cutting
+           them off at the picture area's lower edge. */
+        <div aria-hidden="true" className="pointer-events-none absolute -inset-6 overflow-visible">
           <div className="absolute inset-6">{circles}</div>
         </div>
       ) : (
@@ -202,7 +216,7 @@ function CaseStudyItem({ c, i }: { c: (typeof caseStudies)[number]; i: number })
       <Link
         to="/work/$slug"
         params={{ slug: CARD_TARGET[c.slug] ?? c.slug }}
-        className={`group relative overflow-hidden rounded-[var(--radius-xl)] border study-card-surface ${
+        className={`group relative ${c.slug === "solace" ? "overflow-visible" : "overflow-hidden"} rounded-[var(--radius-xl)] border study-card-surface ${
           wide
             ? "block study-card-outline-mobile md:grid md:grid-cols-12 md:gap-12 md:items-center md:p-12"
             : "study-card-outline block"
@@ -216,7 +230,7 @@ function CaseStudyItem({ c, i }: { c: (typeof caseStudies)[number]; i: number })
              fade from the top edge to clear at the bottom. */
           <div
             aria-hidden="true"
-            className={`study-card-tint absolute inset-0 z-0 ${!wide ? "study-card-tint--vertical" : ""}`}
+            className={`study-card-tint absolute inset-0 z-0 rounded-[var(--radius-xl)] ${!wide ? "study-card-tint--vertical" : ""}`}
           />
         ) : (
           /* Any other wide card keeps the tint on its artwork side only. */
@@ -228,7 +242,7 @@ function CaseStudyItem({ c, i }: { c: (typeof caseStudies)[number]; i: number })
         <div
           className={`relative z-10 study-card-panel p-6 ${
             wide ? "md:col-span-7 study-card-panel--wide md:p-0" : ""
-          } ${!wide || c.slug === "affiliate-platform-redesign" ? "study-card-panel--clear" : ""}`}
+          } ${!wide || c.slug === "affiliate-platform-redesign" ? "study-card-panel--clear" : ""} ${c.slug === "solace" ? "md:mb-4" : ""}`}
         >
           <div className={`relative h-[300px] ${wide ? "md:h-auto" : ""}`}>
             <CaseStudyArtwork
