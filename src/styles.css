@@ -601,9 +601,14 @@ html:not(.dark) :is(.study-neutral-img-bg .bg-secondary, .ai-card.bg-secondary, 
 
 /* The picture half of each card wears the circle colour again; the text half
    stays clear. On a compact card that panel is the upper band, on the wide
-   card it is the artwork column. */
+   card it is the artwork column. The compact band's blue is graded downwards:
+   full tint at its top edge, thinning to nothing at its bottom. */
 .study-card-panel {
-  background-color: color-mix(in srgb, var(--circle-fill) 20%, transparent);
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--circle-fill) 20%, transparent),
+    transparent
+  );
 }
 
 /* The affiliate card's blue spreads over its text half as well, so a single
@@ -620,6 +625,7 @@ html:not(.dark) :is(.study-neutral-img-bg .bg-secondary, .ai-card.bg-secondary, 
 
 .study-card-panel--clear {
   background-color: transparent;
+  background-image: none;
 }
 
 /* The wide card's tint moves to a full-height layer behind the artwork side,
@@ -627,6 +633,7 @@ html:not(.dark) :is(.study-neutral-img-bg .bg-secondary, .ai-card.bg-secondary, 
 @media (min-width: 768px) {
   .study-card-panel--wide {
     background-color: transparent;
+    background-image: none;
   }
 }
 
