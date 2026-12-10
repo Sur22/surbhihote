@@ -143,15 +143,8 @@ function AboutPage() {
 
         <div className="grid md:grid-cols-12 gap-10 md:gap-16 items-start">
           <div className="md:col-span-5 order-1">
-            <div className="relative">
-              <div
-                aria-hidden
-                className="absolute inset-0 rounded-[5%] border-2 border-foreground/20"
-                style={{ transform: "rotate(6deg)" }}
-              />
-              <div className="relative overflow-hidden rounded-[5%] aspect-[4/5] border border-foreground/40">
-                <img src={portrait} alt="Surbhi Hote at her studio desk" width={1000} height={1300} loading="lazy" className="w-full h-full object-cover" />
-              </div>
+            <div className="overflow-hidden rounded-[5%] aspect-[4/5]">
+              <img src={portrait} alt="Surbhi Hote at her studio desk" width={1000} height={1300} loading="lazy" className="w-full h-full object-cover" />
             </div>
           </div>
           <div className="md:col-span-7 order-2">
