@@ -606,6 +606,17 @@ html:not(.dark) :is(.study-neutral-img-bg .bg-secondary, .ai-card.bg-secondary, 
   background-color: color-mix(in srgb, var(--circle-fill) 20%, transparent);
 }
 
+/* The affiliate card's blue spreads over its text half as well, so a single
+   flat layer of that same tint sits behind the whole card. Its own panel goes
+   clear so the tint is never painted twice. */
+.study-card-tint {
+  background-color: color-mix(in srgb, var(--circle-fill) 20%, transparent);
+}
+
+.study-card-panel--clear {
+  background-color: transparent;
+}
+
 /* The wide card's tint moves to a full-height layer behind the artwork side,
    so its own column stays clear at desktop widths and the two never stack. */
 @media (min-width: 768px) {

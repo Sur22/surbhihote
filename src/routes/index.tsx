@@ -236,7 +236,12 @@ function CaseStudyItem({ c, i }: { c: (typeof caseStudies)[number]; i: number })
       >
         {/* <div className="study-card-glass__backdrop" /> */}
         {/* <div className="study-card-glass__veil" /> */}
-        {wide ? (
+        {c.slug === "affiliate-platform-redesign" ? (
+          /* The affiliate card wears the artwork side's blue across the whole
+             card — artwork and text alike — so one flat layer sits behind both
+             halves at every width. */
+          <div aria-hidden="true" className="study-card-tint absolute inset-0 z-0" />
+        ) : wide ? (
           /* On the wide card the tint fills the whole artwork side — from the
              card's own edge across the gutters to the middle of the gap — so
              nothing behind the mockup sits on clear paper. */
@@ -248,7 +253,7 @@ function CaseStudyItem({ c, i }: { c: (typeof caseStudies)[number]; i: number })
         <div
           className={`relative z-10 study-card-panel p-6 ${
             wide ? "md:col-span-7 study-card-panel--wide md:p-0" : ""
-          }`}
+          } ${c.slug === "affiliate-platform-redesign" ? "study-card-panel--clear" : ""}`}
         >
           <div className={`relative h-[300px] ${wide ? "md:h-auto" : ""}`}>
             <CaseStudyArtwork
