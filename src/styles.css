@@ -105,6 +105,9 @@
   /* The Real Problem band's pale icy blue on paper, sampled off the rendered
      band so a highlighted cell matches it exactly. */
   --cell-highlight: #e4eeff;
+  /* The homepage case-study cards' drop: a very light grey on paper, since the
+     cards no longer wear a hairline outline. */
+  --card-shadow: #cfcfcf;
   /* The User Interview band: black in light and dark alike, cream text on it. */
   --band: #000000;
   --band-foreground: #ffffff;
@@ -185,6 +188,9 @@
   /* On ink the highlight takes the band's own dark blue-slate instead of the
      pale wash, so light cell text keeps its contrast. */
   --cell-highlight: #222734;
+  /* On ink the same drop goes neutral black: a light grey would vanish against
+     the page, so the card keeps its lift through a theme flip. */
+  --card-shadow: #000000;
 
   --background: var(--paper);
   --foreground: var(--ink);
@@ -650,21 +656,28 @@ html:not(.dark) :is(.study-neutral-img-bg .bg-secondary, .ai-card.bg-secondary, 
   }
 }
 
-/* Hairline outline for the two compact case-study cards. The default rule is
-   too faint against the page, so this mixes the theme's ink instead — it
-   darkens on light paper and lightens on dark paper, with no extra variant. */
+/* Measure for the two compact case-study cards' titles: the card is the
+   container their `cqi` sizing reads against. The hairline outline these
+   classes once drew is gone — the cards now wear .study-card-shadow. */
 .study-card-outline {
   container-type: inline-size;
-  border-color: color-mix(in srgb, var(--ink) 26%, transparent);
 }
 
 /* On phones the wide card takes the compact cards' shape, so it needs the same
-   hairline and the same measure for its title to size against. */
+   measure for its title to size against. */
 @media (max-width: 767px) {
   .study-card-outline-mobile {
     container-type: inline-size;
-    border-color: color-mix(in srgb, var(--ink) 26%, transparent);
   }
+}
+
+/* The homepage case-study cards wear no outline: a very light grey drop in two
+   passes — a tight one hugging the edge and a wider, softer one below — so the
+   card lifts off the paper without a visible rim. */
+.study-card-shadow {
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--card-shadow) 55%, transparent),
+    0 10px 24px -8px color-mix(in srgb, var(--card-shadow) 75%, transparent);
 }
 
 /* The site's h3: a serif heading one step above the h4. It's a class so any
