@@ -599,10 +599,9 @@ html:not(.dark) :is(.study-neutral-img-bg .bg-secondary, .ai-card.bg-secondary, 
 }
 
 
-/* The picture half of each card wears the circle colour again; the text half
-   stays clear. On a compact card that panel is the upper band, on the wide
-   card it is the artwork column. The compact band's blue is graded downwards:
-   full tint at its top edge, thinning to nothing at its bottom. */
+/* Fallback tint for a wide card's artwork column. The three visible cards
+   instead use one full-card layer below and clear this panel to avoid painting
+   the colour twice. */
 .study-card-panel {
   background-image: linear-gradient(
     to bottom,
@@ -611,13 +610,20 @@ html:not(.dark) :is(.study-neutral-img-bg .bg-secondary, .ai-card.bg-secondary, 
   );
 }
 
-/* The affiliate card's blue spreads over its text half as well, so a single
-   flat layer of that same tint sits behind the whole card. Its own panel goes
-   clear so the tint is never painted twice. The layer now fades sideways: the
-   tint's own blue at the card's left edge, thinning to nothing at the right. */
+/* One tint sits behind each visible card's artwork and text alike. Affiliate
+   fades sideways; the compact Tech Pack and Notifications cards fade from
+   blue at the top edge to fully transparent at the bottom of the whole card. */
 .study-card-tint {
   background-image: linear-gradient(
     to right,
+    color-mix(in srgb, var(--circle-fill) 20%, transparent),
+    transparent
+  );
+}
+
+.study-card-tint--vertical {
+  background-image: linear-gradient(
+    to bottom,
     color-mix(in srgb, var(--circle-fill) 20%, transparent),
     transparent
   );
