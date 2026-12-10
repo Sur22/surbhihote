@@ -43,8 +43,8 @@ function CaseStudyArtwork({
   /* One geometry shared by the frosted disc and the hollow ring behind it, so
      both circles stay the same size and sit in exactly the same place. */
   const compact = i !== 0;
-  /* Restore each compact circle's established size and position. The artwork
-     frame no longer clips them, so the full circles show without shrinking. */
+  /* Restore each compact circle's established size and position. The card
+     itself clips them, so nothing shows outside the card's own edge. */
   const compactScale = c.slug === "solace" ? 1.242 : c.slug === "atlas" ? 1.08 : 0.8;
   const drop = c.slug === "atlas" ? 27 : 0;
   const nudge = c.slug === "atlas" ? -20 : c.slug === "solace" ? 80 : 0;
@@ -55,7 +55,8 @@ function CaseStudyArtwork({
         transform: `translate(-50%, -50%) scale(${compactScale})`,
         ...(c.slug === "solace" ? {
           left: "100%",
-          top: 0,
+          /* 25px higher than the picture area's top edge, as the user asked. */
+          top: "-25px",
           transform: `translate(-100%, 0) scale(${compactScale})`,
           transformOrigin: "top right",
         } : {}),
@@ -74,7 +75,8 @@ function CaseStudyArtwork({
     transform: `translate(-50%, -50%) scale(${compact ? compactScale : 0.8})`,
     ...(c.slug === "solace" ? {
       top: "auto",
-      bottom: "-24px",
+      /* The same 25px lift as the desktop disc. */
+      bottom: "1px",
       transform: `translateX(-50%) scale(${compactScale})`,
       transformOrigin: "bottom center",
     } : {}),
@@ -106,9 +108,8 @@ function CaseStudyArtwork({
   return (
     <div className="relative h-full">
       {c.slug === "atlas" || c.slug === "solace" ? (
-        /* Keep the established circle dimensions and let the complete discs
-           extend into the existing space below the artwork instead of cutting
-           them off at the picture area's lower edge. */
+        /* Keep the established circle dimensions and let the discs extend past
+           the picture area into the card; the card's own edge does the cutting. */
         <div aria-hidden="true" className="pointer-events-none absolute -inset-6 overflow-visible">
           <div className="absolute inset-6">{circles}</div>
         </div>
@@ -216,7 +217,7 @@ function CaseStudyItem({ c, i }: { c: (typeof caseStudies)[number]; i: number })
       <Link
         to="/work/$slug"
         params={{ slug: CARD_TARGET[c.slug] ?? c.slug }}
-        className={`group relative ${c.slug === "solace" ? "overflow-visible" : "overflow-hidden"} rounded-[var(--radius-xl)] border study-card-surface ${
+        className={`group relative overflow-hidden rounded-[var(--radius-xl)] border study-card-surface ${
           wide
             ? "block study-card-outline-mobile md:grid md:grid-cols-12 md:gap-12 md:items-center md:p-12"
             : "study-card-outline block"
