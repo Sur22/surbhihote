@@ -45,7 +45,7 @@ function CaseStudyArtwork({
   const compact = i !== 0;
   /* Restore each compact circle's established size and position. The card
      itself clips them, so nothing shows outside the card's own edge. */
-  const compactScale = c.slug === "solace" ? 1.242 : c.slug === "atlas" ? 1.08 : 0.8;
+  const compactScale = c.slug === "solace" ? 1.242 : c.slug === "atlas" ? 0.972 : 0.8;
   const drop = c.slug === "atlas" ? 17 : 0;
   const nudge = c.slug === "atlas" ? -20 : c.slug === "solace" ? 80 : 0;
   const discStyle = compact
