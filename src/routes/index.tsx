@@ -221,7 +221,7 @@ function CaseStudyItem({ c, i }: { c: (typeof caseStudies)[number]; i: number })
         className={`group relative overflow-hidden rounded-[var(--radius-xl)] border study-card-surface ${
           wide
             ? "block study-card-outline-mobile md:grid md:grid-cols-12 md:gap-12 md:items-center md:p-12"
-            : "study-card-outline block"
+            : "study-card-outline block h-full"
         }`}
       >
         {/* <div className="study-card-glass__backdrop" /> */}
@@ -612,7 +612,7 @@ function IndexPage() {
           {caseStudies.filter((c) => !c.hidden).map((c, i) =>
             i === 0 ? <CaseStudyItem key={c.slug} c={c} i={i} /> : null
           )}
-          <div className="grid gap-8 md:grid-cols-2">
+          <div className="grid auto-rows-fr gap-8 md:grid-cols-2">
             {caseStudies.filter((c) => !c.hidden).slice(1).map((c, idx) => (
               <CaseStudyItem key={c.slug} c={c} i={idx + 1} />
             ))}
