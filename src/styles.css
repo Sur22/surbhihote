@@ -412,6 +412,13 @@ html:not(.dark) :is(.study-neutral-img-bg .bg-secondary, .ai-card.bg-secondary, 
     0 4px 4px color-mix(in srgb, var(--clay) 28%, transparent);
 }
 
+/* The Notifications phone carries the same blue drop as its frosted disc,
+   drawn on the phone's own silhouette so it reads as a shadow under the
+   device rather than a rectangle behind it. */
+.study-card-phone-shadow {
+  filter: drop-shadow(0 6px 5px color-mix(in srgb, var(--clay) 42%, transparent));
+}
+
 /* Frosted micro-texture — disabled so the circles match the gallery surfaces */
 .circle-liquid__frost {
   display: none;
