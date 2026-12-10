@@ -184,7 +184,7 @@ function CaseStudyArtwork({
             width={649}
             height={976}
             loading="lazy"
-            className={`study-card-phone-shadow absolute bottom-[-20px] md:bottom-[16.5px] left-1/2 -translate-x-1/2 w-[75.48%] h-auto sm:w-[56.76%] sm:max-h-[335px] md:max-h-none ${compact ? "md:w-auto md:h-[299.3px]" : "md:h-[299px]"} object-contain transition-transform duration-[1200ms] group-hover:scale-[1.02]`}
+            className={`study-card-phone-shadow absolute bottom-[-20px] md:bottom-[-41.5px] left-1/2 -translate-x-1/2 w-[75.48%] h-auto sm:w-[56.76%] sm:max-h-[335px] md:max-h-none ${compact ? "md:w-auto md:h-[359.2px]" : "md:h-[299px]"} object-contain transition-transform duration-[1200ms] group-hover:scale-[1.02]`}
           />
         </div>
       ) : (
