@@ -5,7 +5,7 @@ import heroBg from "@/assets/hero-section-background.png.asset.json";
 import solaceTilted from "@/assets/techpack-monitor-screen.png.asset.json";
 import solaceFull from "@/assets/techpack-monitor-mockup.png.asset.json";
 import affiliateDashboard from "@/assets/affiliate-dashboard-orders.png.asset.json";
-import atlasCrop from "@/assets/notification-banner-tilted-crop.png.asset.json";
+import atlasPhone from "@/assets/notification-banner-tilted.png";
 import { SiteLayout } from "@/components/SiteLayout";
 import { HeroParticleArt } from "@/components/HeroParticleArt";
 import { Button } from "@/components/ui/button";
@@ -170,14 +170,21 @@ function CaseStudyArtwork({
            the md breakpoint the picture takes its own aspect from the width,
            above it from the height. 349.8px filled the band top to bottom, so
            the picture sits at 297.3px (15% smaller) to leave air above it. */
+        /* The supplied picture is 649x976 and the phone fills it from row 12 to
+           row 962, so the whole device shows. The card's artwork band is only
+           300px tall, so the phone is scaled to hold its previous on-screen
+           height (the cut version showed 710 of the phone's 950 rows at a
+           larger scale) and its lower edge now sits 45px above where the cut
+           line used to be, leaving clear space above the text. Widths are the
+           old ones times 722/976, the ratio that keeps that height. */
         <div className="relative z-10 h-full">
           <img
-            src={atlasCrop.url}
+            src={atlasPhone}
             alt={c.title}
             width={649}
-            height={722}
+            height={976}
             loading="lazy"
-            className={`study-card-phone-shadow absolute bottom-[-24px] left-1/2 -translate-x-1/2 w-[85%] h-auto sm:w-[64%] ${compact ? "md:w-auto md:h-[297.3px]" : "md:h-[296px]"} object-contain transition-transform duration-[1200ms] group-hover:scale-[1.02]`}
+            className={`study-card-phone-shadow absolute bottom-[16.5px] left-1/2 -translate-x-1/2 w-[62.9%] h-auto sm:w-[47.3%] ${compact ? "md:w-auto md:h-[299.3px]" : "md:h-[299px]"} object-contain transition-transform duration-[1200ms] group-hover:scale-[1.02]`}
           />
         </div>
       ) : (
