@@ -308,7 +308,7 @@ function OutcomeMetrics({ c }: { c: CaseStudy }) {
      sub-label. Stats stack with top rules on narrow screens. */
   const stats = [
     { value: "64%", label: "Calculation mistakes", sub: "Connected material & cost data" },
-    { value: "34%", label: "Time on task", sub: "Reuse instead of re-entry" },
+    { value: "32%", label: "Time on task", sub: "Reuse instead of re-entry" },
     { value: "27%", label: "Workflow errors", sub: "Standardized, versioned handoffs" },
   ];
   return (
