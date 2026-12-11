@@ -3841,7 +3841,7 @@ Users needed an easy way to control and manage the notifications they want and s
           need it.{"\n\n\n\n"}
         </p>
         <div className="rule my-6" />
-        <p className="eyebrow mb-3 text-copy-orange-text">
+        <p className="eyebrow mb-3">
           What I would validate next
         </p>
         <p className="text-base leading-relaxed text-foreground/70">
