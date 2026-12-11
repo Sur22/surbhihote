@@ -306,7 +306,7 @@ function CaseStudyItem({ c, i }: { c: (typeof caseStudies)[number]; i: number })
               {(c.slug === "solace"
                 ? [
                     ["↓64%", "calculation errors"],
-                    ["↓34%", "time on task"],
+                    ["↓32%", "time on task"],
                   ]
                 : [
                     ["68% → 7%", "irrelevant notifications"],
