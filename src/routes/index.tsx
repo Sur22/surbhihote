@@ -639,6 +639,9 @@ function IndexPage() {
           <Link to="/work/$slug" params={{ slug: "atlas" }} className="text-sm text-muted-foreground underline underline-offset-4 decoration-foreground/30 hover:text-foreground hover:decoration-foreground transition-colors">
             Notifications Management (original)
           </Link>
+          <Link to="/gallery" hash="grid-mobile-app" className="text-sm text-muted-foreground underline underline-offset-4 decoration-foreground/30 hover:text-foreground hover:decoration-foreground transition-colors">
+            Grid Mobile App (Suuchi mobile)
+          </Link>
         </div>
 
       </section>

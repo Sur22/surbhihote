@@ -180,6 +180,32 @@ function carouselClipStyle(alt: string) {
 }
 
 function GalleryPage() {
+  /* Arriving from another page with a #hash (e.g. the homepage link to the Grid
+     Mobile App entry) needs the same retry loop the AI project pages use: the
+     entry artworks settle the layout after the first paint, so a single scroll
+     lands on the wrong offset. */
+  React.useEffect(() => {
+    const hash = window.location.hash;
+    if (!hash) return;
+    const id = decodeURIComponent(hash.slice(1));
+    let cancelled = false;
+    let attempts = 0;
+    const tick = () => {
+      if (cancelled) return;
+      const el = document.getElementById(id);
+      if (el) {
+        const top = el.getBoundingClientRect().top + window.scrollY - 96;
+        window.scrollTo({ top, behavior: attempts === 0 ? "auto" : "smooth" });
+      }
+      attempts += 1;
+      if (attempts < 12) window.setTimeout(tick, 250);
+    };
+    tick();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   return (
     <SiteLayout>
       {/* Hero */}
@@ -207,7 +233,11 @@ function GalleryPage() {
       {/* Full-size entries */}
       <section className="mx-auto max-w-[1100px] px-6 md:px-10 pb-24 space-y-20 md:space-y-28">
         {items.map((it, i) => (
-          <article key={i}>
+          <article
+            key={i}
+            id={it.title.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-")}
+            className="scroll-mt-24"
+          >
             <div className="mb-6 md:mb-8 grid md:grid-cols-12 gap-6 md:gap-10 items-start">
               <div className="md:col-span-7 flex flex-wrap items-center gap-x-4 gap-y-3">
                 <h2 className="font-serif text-2xl md:text-3xl leading-tight">{it.title}</h2>
