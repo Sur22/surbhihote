@@ -1,4 +1,7 @@
 # Tasks
+- [x] Search historical routes and catalogs for hidden or overwritten portfolio pages.
+- [x] Restore the older mobile and Affiliate copy separately and link the unlisted Process page.
+- [x] Verify restored page links and artwork in the running site.
 - [x] Add the four supplied Key Decisions details to the Tech Pack copy with orange accents.
 - [x] Verify decision images, interactions, and phone layout.
 - [x] Add Designing AI for Real Work as the first AI card.

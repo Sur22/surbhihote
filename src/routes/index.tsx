@@ -627,6 +627,15 @@ function IndexPage() {
         </div>
 
         <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3">
+          <Link to="/work/grid-mobile-archive" className="text-sm text-muted-foreground underline underline-offset-4 decoration-foreground/30 hover:text-foreground hover:decoration-foreground transition-colors">
+            Redesign Product Page — Grid Mobile (archive)
+          </Link>
+          <Link to="/work/fjord3" className="text-sm text-muted-foreground underline underline-offset-4 decoration-foreground/30 hover:text-foreground hover:decoration-foreground transition-colors">
+            Affiliates Website Redesign (older copy)
+          </Link>
+          <Link to="/process" className="text-sm text-muted-foreground underline underline-offset-4 decoration-foreground/30 hover:text-foreground hover:decoration-foreground transition-colors">
+            Design Process
+          </Link>
           <Link to="/work/$slug" params={{ slug: "fjord" }} className="text-sm text-muted-foreground underline underline-offset-4 decoration-foreground/30 hover:text-foreground hover:decoration-foreground transition-colors">
             Audience Builder
           </Link>

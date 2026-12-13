@@ -26,6 +26,8 @@ import { Route as WorkSlugRouteImport } from './routes/work.$slug'
 import { Route as WorkAffiliate2RouteImport } from './routes/work.affiliate2'
 import { Route as WorkAtlas2RouteImport } from './routes/work.atlas2'
 import { Route as WorkFjord2RouteImport } from './routes/work.fjord2'
+import { Route as WorkFjord3RouteImport } from './routes/work.fjord3'
+import { Route as WorkGridMobileArchiveRouteImport } from './routes/work.grid-mobile-archive'
 import { Route as WorkSolace2RouteImport } from './routes/work.solace2'
 import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
 
@@ -118,6 +120,16 @@ const WorkFjord2Route = WorkFjord2RouteImport.update({
   path: '/work/fjord2',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorkFjord3Route = WorkFjord3RouteImport.update({
+  id: '/work/fjord3',
+  path: '/work/fjord3',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkGridMobileArchiveRoute = WorkGridMobileArchiveRouteImport.update({
+  id: '/work/grid-mobile-archive',
+  path: '/work/grid-mobile-archive',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WorkSolace2Route = WorkSolace2RouteImport.update({
   id: '/work/solace2',
   path: '/work/solace2',
@@ -147,6 +159,8 @@ export interface FileRoutesByFullPath {
   '/work/affiliate2': typeof WorkAffiliate2Route
   '/work/atlas2': typeof WorkAtlas2Route
   '/work/fjord2': typeof WorkFjord2Route
+  '/work/fjord3': typeof WorkFjord3Route
+  '/work/grid-mobile-archive': typeof WorkGridMobileArchiveRoute
   '/work/solace2': typeof WorkSolace2Route
   '/ai/': typeof AiIndexRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
@@ -168,6 +182,8 @@ export interface FileRoutesByTo {
   '/work/affiliate2': typeof WorkAffiliate2Route
   '/work/atlas2': typeof WorkAtlas2Route
   '/work/fjord2': typeof WorkFjord2Route
+  '/work/fjord3': typeof WorkFjord3Route
+  '/work/grid-mobile-archive': typeof WorkGridMobileArchiveRoute
   '/work/solace2': typeof WorkSolace2Route
   '/ai': typeof AiIndexRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
@@ -190,6 +206,8 @@ export interface FileRoutesById {
   '/work/affiliate2': typeof WorkAffiliate2Route
   '/work/atlas2': typeof WorkAtlas2Route
   '/work/fjord2': typeof WorkFjord2Route
+  '/work/fjord3': typeof WorkFjord3Route
+  '/work/grid-mobile-archive': typeof WorkGridMobileArchiveRoute
   '/work/solace2': typeof WorkSolace2Route
   '/ai/': typeof AiIndexRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
@@ -213,6 +231,8 @@ export interface FileRouteTypes {
     | '/work/affiliate2'
     | '/work/atlas2'
     | '/work/fjord2'
+    | '/work/fjord3'
+    | '/work/grid-mobile-archive'
     | '/work/solace2'
     | '/ai/'
     | '/.mcp/invoke-tool/$tool'
@@ -234,6 +254,8 @@ export interface FileRouteTypes {
     | '/work/affiliate2'
     | '/work/atlas2'
     | '/work/fjord2'
+    | '/work/fjord3'
+    | '/work/grid-mobile-archive'
     | '/work/solace2'
     | '/ai'
     | '/.mcp/invoke-tool/$tool'
@@ -255,6 +277,8 @@ export interface FileRouteTypes {
     | '/work/affiliate2'
     | '/work/atlas2'
     | '/work/fjord2'
+    | '/work/fjord3'
+    | '/work/grid-mobile-archive'
     | '/work/solace2'
     | '/ai/'
     | '/.mcp/invoke-tool/$tool'
@@ -277,6 +301,8 @@ export interface RootRouteChildren {
   WorkAffiliate2Route: typeof WorkAffiliate2Route
   WorkAtlas2Route: typeof WorkAtlas2Route
   WorkFjord2Route: typeof WorkFjord2Route
+  WorkFjord3Route: typeof WorkFjord3Route
+  WorkGridMobileArchiveRoute: typeof WorkGridMobileArchiveRoute
   WorkSolace2Route: typeof WorkSolace2Route
   AiIndexRoute: typeof AiIndexRoute
   Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
@@ -403,6 +429,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkFjord2RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/work/fjord3': {
+      id: '/work/fjord3'
+      path: '/work/fjord3'
+      fullPath: '/work/fjord3'
+      preLoaderRoute: typeof WorkFjord3RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/grid-mobile-archive': {
+      id: '/work/grid-mobile-archive'
+      path: '/work/grid-mobile-archive'
+      fullPath: '/work/grid-mobile-archive'
+      preLoaderRoute: typeof WorkGridMobileArchiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/work/solace2': {
       id: '/work/solace2'
       path: '/work/solace2'
@@ -439,6 +479,8 @@ const rootRouteChildren: RootRouteChildren = {
   WorkAffiliate2Route: WorkAffiliate2Route,
   WorkAtlas2Route: WorkAtlas2Route,
   WorkFjord2Route: WorkFjord2Route,
+  WorkFjord3Route: WorkFjord3Route,
+  WorkGridMobileArchiveRoute: WorkGridMobileArchiveRoute,
   WorkSolace2Route: WorkSolace2Route,
   AiIndexRoute: AiIndexRoute,
   Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,
