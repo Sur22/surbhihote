@@ -633,7 +633,7 @@ function IndexPage() {
             Audience Builder
           </Link>
           <Link to="/work/grid-mobile-archive" className="text-sm text-muted-foreground underline underline-offset-4 decoration-foreground/30 hover:text-foreground hover:decoration-foreground transition-colors">
-            Redesign Product Page — Grid Mobile (archive)
+            Redesign Product Page (archive)
           </Link>
           </div>
         </div>
