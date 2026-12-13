@@ -627,11 +627,17 @@ function IndexPage() {
         </div>
 
         <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3">
-          <Link
-            to="/work/atlas2"
-            className="text-sm text-muted-foreground underline underline-offset-4 decoration-foreground/30 hover:text-foreground hover:decoration-foreground transition-colors"
-          >
-            {"\n"}
+          <Link to="/work/$slug" params={{ slug: "fjord" }} className="text-sm text-muted-foreground underline underline-offset-4 decoration-foreground/30 hover:text-foreground hover:decoration-foreground transition-colors">
+            Audience Builder
+          </Link>
+          <Link to="/work/$slug" params={{ slug: "affiliate-platform-redesign" }} className="text-sm text-muted-foreground underline underline-offset-4 decoration-foreground/30 hover:text-foreground hover:decoration-foreground transition-colors">
+            Affiliate Portal Redesign (original)
+          </Link>
+          <Link to="/work/$slug" params={{ slug: "solace" }} className="text-sm text-muted-foreground underline underline-offset-4 decoration-foreground/30 hover:text-foreground hover:decoration-foreground transition-colors">
+            Tech Pack Tool (original)
+          </Link>
+          <Link to="/work/$slug" params={{ slug: "atlas" }} className="text-sm text-muted-foreground underline underline-offset-4 decoration-foreground/30 hover:text-foreground hover:decoration-foreground transition-colors">
+            Notifications Management (original)
           </Link>
         </div>
 
