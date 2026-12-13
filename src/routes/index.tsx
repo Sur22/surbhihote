@@ -626,7 +626,8 @@ function IndexPage() {
           </div>
         </div>
 
-        <div className="mt-10">
+        {/* More Projects is retained for later use but intentionally hidden. */}
+        <div className="mt-10" hidden>
           <h3 className="h3 mb-5">More Projects</h3>
           <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
           <Link to="/work/$slug" params={{ slug: "fjord" }} className="text-sm text-muted-foreground underline underline-offset-4 decoration-foreground/30 hover:text-foreground hover:decoration-foreground transition-colors">
