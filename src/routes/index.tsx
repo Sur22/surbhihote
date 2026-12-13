@@ -630,17 +630,23 @@ function IndexPage() {
           <Link to="/work/$slug" params={{ slug: "fjord" }} className="text-sm text-muted-foreground underline underline-offset-4 decoration-foreground/30 hover:text-foreground hover:decoration-foreground transition-colors">
             Audience Builder
           </Link>
+          <Link to="/work/affiliate2" className="text-sm text-muted-foreground underline underline-offset-4 decoration-foreground/30 hover:text-foreground hover:decoration-foreground transition-colors">
+            Affiliate Portal Redesign (current)
+          </Link>
           <Link to="/work/$slug" params={{ slug: "affiliate-platform-redesign" }} className="text-sm text-muted-foreground underline underline-offset-4 decoration-foreground/30 hover:text-foreground hover:decoration-foreground transition-colors">
             Affiliate Portal Redesign (original)
+          </Link>
+          <Link to="/work/solace2" className="text-sm text-muted-foreground underline underline-offset-4 decoration-foreground/30 hover:text-foreground hover:decoration-foreground transition-colors">
+            Tech Pack Tool (current)
           </Link>
           <Link to="/work/$slug" params={{ slug: "solace" }} className="text-sm text-muted-foreground underline underline-offset-4 decoration-foreground/30 hover:text-foreground hover:decoration-foreground transition-colors">
             Tech Pack Tool (original)
           </Link>
-          <Link to="/work/$slug" params={{ slug: "atlas" }} className="text-sm text-muted-foreground underline underline-offset-4 decoration-foreground/30 hover:text-foreground hover:decoration-foreground transition-colors">
-            Notifications Management (original)
+          <Link to="/work/atlas2" className="text-sm text-muted-foreground underline underline-offset-4 decoration-foreground/30 hover:text-foreground hover:decoration-foreground transition-colors">
+            Notifications Management — Suuchi mobile (current)
           </Link>
-          <Link to="/gallery" hash="grid-mobile-app" className="text-sm text-muted-foreground underline underline-offset-4 decoration-foreground/30 hover:text-foreground hover:decoration-foreground transition-colors">
-            Grid Mobile App (Suuchi mobile)
+          <Link to="/work/$slug" params={{ slug: "atlas" }} className="text-sm text-muted-foreground underline underline-offset-4 decoration-foreground/30 hover:text-foreground hover:decoration-foreground transition-colors">
+            Notifications Management — Suuchi mobile (original)
           </Link>
         </div>
 
