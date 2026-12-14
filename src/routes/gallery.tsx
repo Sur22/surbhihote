@@ -117,7 +117,7 @@ const items = [
       { src: audienceBuilderMockup.url, alt: "Audience Builder — custom audience segments" },
     ],
     title: "Audience Builder",
-    tags: ["AMPERSAND", "AD-TECH", "ADVERTISING", "ENTERPRISE", "MEDIA", "DATA"],
+    tags: ["AMPERSAND", "AD-TECH", "ADVERTISING", "ENTERPRISE", "2021-2026\u00a0"],
     body: "Audience Building Tool to Create Custom Audience Segments",
   },
   {
