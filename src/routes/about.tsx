@@ -6,6 +6,7 @@ import { SiteLayout } from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
 import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext, CarouselDots } from "@/components/ui/carousel";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ProtectedImage } from "@/components/ProtectedImage";
 import portrait from "@/assets/about-portrait.jpg";
 import g7 from "@/assets/gallery-7.jpg";
 import g8 from "@/assets/gallery-8.webp";
@@ -446,9 +447,7 @@ function AboutPage() {
           <CarouselContent>
             {galleryImages.map((g) => (
               <CarouselItem key={g.src} className="sm:basis-1/2 lg:basis-1/3">
-                <div className="overflow-hidden rounded-sm aspect-[4/5]">
-                  <img src={g.src} alt={g.alt} loading="lazy" className="w-full h-full object-cover" />
-                </div>
+                <ProtectedImage src={g.src} alt={g.alt} wrapperClassName="rounded-sm aspect-[4/5]" />
               </CarouselItem>
             ))}
           </CarouselContent>
