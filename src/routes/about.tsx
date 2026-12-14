@@ -340,7 +340,7 @@ function AboutPage() {
                 { t: "Volunteering", d: "I've volunteered with Make A Difference (Non-profit), teaching under privileged children and served as Secretary of Javelina Students Sustainability during my master's.", icon: HeartHandshake },
                 { t: "Tea, always", d: "An even bigger tea lover. Conversations go better over a cup, and it is the reason I know the tea shops near me.", icon: Coffee },
                 { t: "Travel", d: "I love traveling, hiking, kayaking being close to nature apart from going to various cities. ", icon: Footprints },
-                { t: "Behind the camera", d: "I click the city ,subway platforms, food, sunsets, moon rise anything and everything which I like.", icon: Camera },
+                { t: "Behind the camera", d: "I click the city ,subway platforms, food, sunsets, moon rise and anything and everything which my eye finds beautiful.", icon: Camera },
                 { t: "Food first", d: "I'm a big foodie and love cooking. I believe you only really know a place once you've explored its regional food. I take my research seriously.", icon: UtensilsCrossed },
               ].map((item) => {
                 const Icon = item.icon;
