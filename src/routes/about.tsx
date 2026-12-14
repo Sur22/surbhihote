@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useRef } from "react";
 import Autoplay from "embla-carousel-autoplay";
-import { Phone, Mail, Linkedin, Download, Camera, UtensilsCrossed, Coffee, Footprints, GraduationCap, HeartHandshake } from "lucide-react";
+import { Phone, Mail, Linkedin, Download, Camera, UtensilsCrossed, Coffee, Footprints, GraduationCap, HeartHandshake, Music } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
 import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext, CarouselDots } from "@/components/ui/carousel";
@@ -339,13 +339,14 @@ function AboutPage() {
 
           <TabsContent value="outside-work" className="mt-7">
             <h3 className="h3 mb-6">A few things that fill the rest of my week.</h3>
-            <div className="grid md:grid-cols-2 gap-x-12 gap-y-10">
+            <div className="flex flex-col gap-8">
               {[
                 { t: "Mentoring", d: "I mentor early-career designers, design students and career changers.", icon: GraduationCap },
                 { t: "Volunteering", d: "I've volunteered with Make A Difference (Non-profit), teaching under privileged children and served as Secretary of Javelina Students Sustainability during my master's.", icon: HeartHandshake },
                 { t: "Tea, always", d: "An even bigger tea lover. Conversations go better over a cup, and it is the reason I know the tea shops near me.", icon: Coffee },
                 { t: "Travel", d: "I love traveling, hiking, kayaking being close to the nature apart from going to various cities. ", icon: Footprints },
                 { t: "Behind the camera", d: "I click the city ,subway platforms, food, sunsets, moon rise and anything and everything which my eyes find beautiful.", icon: Camera },
+                { t: "Music", d: "Music runs in the background of most of my days — it sets the pace for the work, the walks and the cooking.", icon: Music },
                 { t: "Food first", d: "I'm a big foodie and love cooking. I believe you only really know a place once you've explored its regional food. I take my research seriously.", icon: UtensilsCrossed },
               ].map((item) => {
                 const Icon = item.icon;
