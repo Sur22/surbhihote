@@ -346,7 +346,7 @@ function AboutPage() {
                 { t: "Tea, always", d: "An even bigger tea lover. Conversations go better over a cup, and it is the reason I know the tea shops near me.", icon: Coffee },
                 { t: "Travel", d: "I love traveling, hiking, kayaking being close to the nature apart from going to various cities. ", icon: Footprints },
                 { t: "Behind the camera", d: "I click the city ,subway platforms, food, sunsets, moon rise and anything and everything which my eyes find beautiful.", icon: Camera },
-                { t: "Music", d: "My day is incomplete without music I enjoy listening to Jazz, Inde , bollywood , Indian Classical , RNB , instrumental music.I attend at least 3-4 concerts in a year .", icon: Music },
+                { t: "Music", d: "My day feels incomplete without music. Jazz, indie, Bollywood, Indian classical, R&B, instrumental: my playlist has no single genre, and neither do I. I catch three or four concerts a year.", icon: Music },
                 { t: "Food first", d: "I'm a big foodie and love cooking. I believe you only really know a place once you've explored its regional food. I take my research seriously.", icon: UtensilsCrossed },
               ].map((item) => {
                 const Icon = item.icon;
