@@ -339,9 +339,9 @@ function AboutPage() {
                 { t: "Mentoring", d: "I mentor early-career designers, design students and career changers.", icon: GraduationCap },
                 { t: "Volunteering", d: "I've volunteered with Make A Difference (Non-profit), teaching under privileged children and served as Secretary of Javelina Students Sustainability during my master's.", icon: HeartHandshake },
                 { t: "Tea, always", d: "An even bigger tea lover. Conversations go better over a cup, and it is the reason I know the tea shops near me.", icon: Coffee },
-                { t: "New York on foot", d: "I would rather walk than ride when the distance allows. It is how I learned the city and how I still find my way.", icon: Footprints },
+                { t: "Travel", d: "I love traveling, hiking, kayaking being close to nature apart from going to various cities. ", icon: Footprints },
                 { t: "Behind the camera", d: "I shoot the city at odd hours: subway platforms, rooftops, the ten minutes before sunset.", icon: Camera },
-                { t: "Food first", d: "I'm a big foodie and love cooking. I believe you only really know a country once you've explored its regional food. I take my research seriously.", icon: UtensilsCrossed },
+                { t: "Food first", d: "I'm a big foodie and love cooking. I believe you only really know a place once you've explored its regional food. I take my research seriously.", icon: UtensilsCrossed },
               ].map((item) => {
                 const Icon = item.icon;
                 return (
