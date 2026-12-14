@@ -266,6 +266,15 @@ function GalleryPage() {
                     </Link>
                   </>
                 )}
+                {it.title === "Audience Builder" && (
+                  <Link
+                    to="/work/$slug"
+                    params={{ slug: "fjord" }}
+                    className="mt-3 block w-fit font-bold underline underline-offset-4 hover:text-foreground transition-colors"
+                  >
+                    Read case study
+                  </Link>
+                )}
               </p>
             </div>
             <div
