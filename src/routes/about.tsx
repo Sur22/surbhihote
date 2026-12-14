@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useRef } from "react";
 import Autoplay from "embla-carousel-autoplay";
-import { Phone, Mail, Linkedin, Download, Camera, UtensilsCrossed, Coffee, Footprints, GraduationCap, HeartHandshake, Music } from "lucide-react";
+import { Phone, Mail, Linkedin, Download, Camera, UtensilsCrossed, Coffee, Footprints, GraduationCap, HeartHandshake, Music, type LucideIcon } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
 import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext, CarouselDots } from "@/components/ui/carousel";
@@ -147,6 +147,29 @@ const moreAboutMeTabs = [
 ];
 
 const moreAboutMeTabClass = "min-h-10 whitespace-normal rounded-sm border border-border px-4 py-3 text-foreground data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-none";
+
+const outsideWorkItems = [
+  { t: "Mentoring", d: "I mentor early-career designers, design students and career changers.", icon: GraduationCap },
+  { t: "Volunteering", d: "I've volunteered with Make A Difference (Non-profit), teaching under privileged children and served as Secretary of Javelina Students Sustainability during my master's.", icon: HeartHandshake },
+  { t: "Tea, always", d: "An even bigger tea lover. Conversations go better over a cup, and it is the reason I know the tea shops near me.", icon: Coffee },
+  { t: "Travel", d: "I love traveling, hiking, kayaking being close to the nature apart from going to various cities. ", icon: Footprints },
+  { t: "Behind the camera", d: "I click the city ,subway platforms, food, sunsets, moon rise and anything and everything which my eyes find beautiful.", icon: Camera },
+  { t: "Music", d: "My day feels incomplete without music. Jazz, indie, Bollywood, Indian classical, R&B, instrumental: my playlist has no single genre, and neither do I. I catch three or four concerts a year.", icon: Music },
+  { t: "Food first", d: "I'm a big foodie and love cooking. I believe you only really know a place once you've explored its regional food. I take my research seriously.", icon: UtensilsCrossed },
+];
+
+function OutsideWorkItem({ item }: { item: { t: string; d: string; icon: LucideIcon } }) {
+  const Icon = item.icon;
+  return (
+    <div className="flex gap-5">
+      <Icon size={26} strokeWidth={1.5} className="text-accent shrink-0 mt-1" aria-hidden />
+      <div>
+        <h3 className="font-serif text-2xl mb-2">{item.t}</h3>
+        <p className="text-base leading-relaxed text-foreground/75">{item.d}</p>
+      </div>
+    </div>
+  );
+}
 
 function AboutPage() {
   const autoplay = useRef(Autoplay({ delay: 2500, stopOnInteraction: false, stopOnMouseEnter: true }));
@@ -339,27 +362,21 @@ function AboutPage() {
 
           <TabsContent value="outside-work" className="mt-7">
             <h3 className="h3 mb-6">A few things that fill the rest of my week.</h3>
-            <div className="grid grid-cols-1 gap-x-12 gap-y-8 md:grid-cols-2">
-              {[
-                { t: "Mentoring", d: "I mentor early-career designers, design students and career changers.", icon: GraduationCap },
-                { t: "Volunteering", d: "I've volunteered with Make A Difference (Non-profit), teaching under privileged children and served as Secretary of Javelina Students Sustainability during my master's.", icon: HeartHandshake },
-                { t: "Tea, always", d: "An even bigger tea lover. Conversations go better over a cup, and it is the reason I know the tea shops near me.", icon: Coffee },
-                { t: "Travel", d: "I love traveling, hiking, kayaking being close to the nature apart from going to various cities. ", icon: Footprints },
-                { t: "Behind the camera", d: "I click the city ,subway platforms, food, sunsets, moon rise and anything and everything which my eyes find beautiful.", icon: Camera },
-                { t: "Music", d: "My day feels incomplete without music. Jazz, indie, Bollywood, Indian classical, R&B, instrumental: my playlist has no single genre, and neither do I. I catch three or four concerts a year.", icon: Music },
-                { t: "Food first", d: "I'm a big foodie and love cooking. I believe you only really know a place once you've explored its regional food. I take my research seriously.", icon: UtensilsCrossed },
-              ].map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div key={item.t} className="flex gap-5">
-                    <Icon size={26} strokeWidth={1.5} className="text-accent shrink-0 mt-1" aria-hidden />
-                    <div>
-                      <h3 className="font-serif text-2xl mb-2">{item.t}</h3>
-                      <p className="text-base leading-relaxed text-foreground/75">{item.d}</p>
-                    </div>
-                  </div>
-                );
-              })}
+            <div className="flex flex-col gap-6 md:hidden">
+              {outsideWorkItems.map((item) => (
+                <OutsideWorkItem key={item.t} item={item} />
+              ))}
+            </div>
+            <div className="hidden grid-cols-2 gap-x-12 md:grid">
+              {[0, 1].map((column) => (
+                <div key={column} className="flex flex-col gap-6">
+                  {outsideWorkItems
+                    .filter((_, i) => i % 2 === column)
+                    .map((item) => (
+                      <OutsideWorkItem key={item.t} item={item} />
+                    ))}
+                </div>
+              ))}
             </div>
           </TabsContent>
         </Tabs>
