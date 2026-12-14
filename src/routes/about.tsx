@@ -13,6 +13,14 @@ import g9 from "@/assets/gallery-9.jpg";
 import g10 from "@/assets/gallery-10.jpg";
 import g11 from "@/assets/gallery-11.jpg";
 import g12 from "@/assets/gallery-12.jpg";
+import nycStreetTaxi from "@/assets/nyc-street-taxi.jpg.asset.json";
+import ramenKaraage from "@/assets/ramen-karaage.jpg.asset.json";
+import mountainAerial from "@/assets/mountain-aerial.jpg.asset.json";
+import curryBasil from "@/assets/curry-basil.jpg.asset.json";
+import fishWildRice from "@/assets/fish-wild-rice.jpg.asset.json";
+import cheesecakeBerries from "@/assets/cheesecake-berries.jpg.asset.json";
+import crescentMoon from "@/assets/crescent-moon.jpg.asset.json";
+import kayakFjord from "@/assets/kayak-fjord.jpg.asset.json";
 import ampersandLogo from "@/assets/clients/ampersand.webp";
 import suuchiLogo from "@/assets/clients/suuchi.png";
 import spacewoodLogo from "@/assets/clients/spacewood.png";
@@ -75,6 +83,14 @@ const galleryImages = [
   { src: g10, alt: "Geodesic sphere facade glowing at sunset with palm tree silhouettes" },
   { src: g11, alt: "Aerial view of a bright sunset above layered clouds" },
   { src: g12, alt: "Dramatic sunset with the sun peeking through dark clouds above a city skyline" },
+  { src: nycStreetTaxi.url, alt: "New York City street with glass skyscrapers and a yellow taxi" },
+  { src: ramenKaraage.url, alt: "Bowl of ramen topped with fried chicken, a soft-boiled egg and scallions" },
+  { src: mountainAerial.url, alt: "Aerial view of snow-dusted mountain ridges from an airplane window" },
+  { src: curryBasil.url, alt: "Metal bowl of orange curry noodle soup garnished with basil and lime" },
+  { src: fishWildRice.url, alt: "Plated fish fillet with herbs and cherry tomatoes, served with wild rice and a green salad" },
+  { src: cheesecakeBerries.url, alt: "Slice of cheesecake with berry compote, blueberries and mint" },
+  { src: crescentMoon.url, alt: "Crescent moon showing lunar surface texture against a dark night sky" },
+  { src: kayakFjord.url, alt: "Bow of a yellow kayak with a red dry bag, paddling on a fjord" },
 ];
 
 
