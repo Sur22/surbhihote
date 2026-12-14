@@ -87,9 +87,9 @@ const galleryImages = [
   { src: ramenKaraage.url, alt: "Bowl of ramen topped with fried chicken, a soft-boiled egg and scallions" },
   { src: mountainAerial.url, alt: "Aerial view of snow-dusted mountain ridges from an airplane window" },
   { src: curryBasil.url, alt: "Metal bowl of orange curry noodle soup garnished with basil and lime" },
+  { src: crescentMoon.url, alt: "Crescent moon showing lunar surface texture against a dark night sky" },
   { src: fishWildRice.url, alt: "Plated fish fillet with herbs and cherry tomatoes, served with wild rice and a green salad" },
   { src: cheesecakeBerries.url, alt: "Slice of cheesecake with berry compote, blueberries and mint" },
-  { src: crescentMoon.url, alt: "Crescent moon showing lunar surface texture against a dark night sky" },
   { src: kayakFjord.url, alt: "Bow of a yellow kayak with a red dry bag, paddling on a fjord" },
 ];
 
