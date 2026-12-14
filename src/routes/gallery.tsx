@@ -266,7 +266,8 @@ function GalleryPage() {
                     </Link>
                   </>
                 )}
-                {it.title === "Audience Builder" && (
+                {/* Hidden on request: Audience Builder case study link */}
+                {false && it.title === "Audience Builder" && (
                   <Link
                     to="/work/$slug"
                     params={{ slug: "fjord" }}
