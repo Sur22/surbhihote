@@ -21,6 +21,8 @@ import fishWildRice from "@/assets/fish-wild-rice.jpg.asset.json";
 import cheesecakeBerries from "@/assets/cheesecake-berries.jpg.asset.json";
 import crescentMoon from "@/assets/crescent-moon.jpg.asset.json";
 import kayakFjord from "@/assets/kayak-fjord.jpg.asset.json";
+import nycRiverMural from "@/assets/nyc-river-mural.jpg.asset.json";
+import roadSunsetStorm from "@/assets/road-sunset-storm.jpg.asset.json";
 import ampersandLogo from "@/assets/clients/ampersand.webp";
 import suuchiLogo from "@/assets/clients/suuchi.png";
 import spacewoodLogo from "@/assets/clients/spacewood.png";
@@ -91,6 +93,8 @@ const galleryImages = [
   { src: fishWildRice.url, alt: "Plated fish fillet with herbs and cherry tomatoes, served with wild rice and a green salad" },
   { src: kayakFjord.url, alt: "Bow of a yellow kayak with a red dry bag, paddling on a fjord" },
   { src: cheesecakeBerries.url, alt: "Slice of cheesecake with berry compote, blueberries and mint" },
+  { src: nycRiverMural.url, alt: "Illustrated waterfall and greenery painted across a New York City pedestrian plaza between skyscrapers" },
+  { src: roadSunsetStorm.url, alt: "Sunset glow behind towering storm clouds over a two-lane road lined with tree silhouettes" },
 ];
 
 
