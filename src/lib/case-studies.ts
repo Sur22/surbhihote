@@ -505,7 +505,7 @@ const _caseStudies: CaseStudy[] = [
       "Shipped iteratively behind a feature flag; ran a 6-week A/B against the legacy app before flipping the switch.",
     ],
     outcome: [
-      { label: "Reduced Workload\nfor Data Team\u00a0", value: "-20%" },
+      { label: "Reduced Workload\nfor Data Team\u00a0", value: "-10%" },
       { label: "Turn around time reduced significantly\u00a0", value: "1 week - 5 min" },
       { label: "Yearly savings for the company", value: "$400K" },
       { label: "Increased Workflow Efficiency\u00a0", value: "\u00a0 \u00a0 \u00a0 \u00a09% ↑" },
