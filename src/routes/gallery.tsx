@@ -23,6 +23,7 @@ import dataViz1 from "@/assets/data-viz-1.png.asset.json";
 import dataViz2 from "@/assets/data-viz-2.png.asset.json";
 import dataViz3 from "@/assets/data-viz-3-new.png.asset.json";
 import dataViz4 from "@/assets/data-viz-4.png.asset.json";
+import audienceBuilderMockup from "@/assets/audience-builder-mockup.png.asset.json";
 import productBefore from "@/assets/product-before.png.asset.json";
 import productAfter from "@/assets/product-after.png.asset.json";
 import gsnListView from "@/assets/gsn_list_view.png.asset.json";
@@ -110,6 +111,14 @@ const items = [
     title: "Data Visualization",
     tags: ["AMPERSAND", "AD TECH", "ANALYTICS", "2021-2026\u00a0"],
     body: "For enterprise clients the most important part is to see how their campaigns\u00a0 performed and the outcome of the money they spent.\u00a0",
+  },
+  {
+    images: [
+      { src: audienceBuilderMockup.url, alt: "Audience Builder — custom audience segments" },
+    ],
+    title: "Audience Builder",
+    tags: ["AMPERSAND", "AD-TECH", "ADVERTISING", "ENTERPRISE", "MEDIA", "DATA"],
+    body: "Audience Building Tool to Create Custom Audience Segments",
   },
   {
     images: [
@@ -263,6 +272,7 @@ function GalleryPage() {
               className={cn(
                 "overflow-hidden shadow-xl",
                 it.title === "Data Visualization" ||
+                it.title === "Audience Builder" ||
                 it.title === "GSN Marketplace - A white label e-com for clients  " ||
                 it.title === "Dashboard" ||
                 it.title === "Product Evolution\u00a0" ||
@@ -271,13 +281,13 @@ function GalleryPage() {
                 it.title === "Voyager - AI Travel Assistant"
                   ? "relative bg-cover bg-center bg-no-repeat"
                   : "bg-secondary",
-                it.title === "Data Visualization" && "py-12",
+                (it.title === "Data Visualization" || it.title === "Audience Builder") && "py-12",
                 it.title === "GSN Marketplace - A white label e-com for clients  " && "py-28",
                 (it.title === "Dashboard" || it.title === "Product Evolution\u00a0" || it.title === "Grid Mobile App" || it.title === "Creator Hub" || it.title === "Voyager - AI Travel Assistant") && "py-28"
               )}
               style={{
                 borderRadius: "2.4%",
-                ...(it.title === "Data Visualization"
+                ...((it.title === "Data Visualization" || it.title === "Audience Builder")
                   ? { backgroundImage: `url(${ampBg.url})` }
                   : it.title === "GSN Marketplace - A white label e-com for clients  " || it.title === "Dashboard" || it.title === "Product Evolution\u00a0" || it.title === "Grid Mobile App"
                     ? { backgroundImage: `url(${gridBg.url})` }
@@ -293,6 +303,7 @@ function GalleryPage() {
                 />
               )}
               {(it.title === "Data Visualization" ||
+                it.title === "Audience Builder" ||
                 it.title === "GSN Marketplace - A white label e-com for clients  " ||
                 it.title === "Dashboard" ||
                 it.title === "Product Evolution\u00a0" ||
@@ -318,6 +329,7 @@ function GalleryPage() {
                         it.title === "Product Evolution\u00a0" ||
                         it.title === "Grid Mobile App" ||
                         it.title === "Data Visualization" ||
+                        it.title === "Audience Builder" ||
                         it.title === "Creator Hub" ||
                         it.title === "Voyager - AI Travel Assistant"
                           ? "w-[85%] mx-auto"
