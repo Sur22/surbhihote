@@ -339,7 +339,7 @@ function AboutPage() {
 
           <TabsContent value="outside-work" className="mt-7">
             <h3 className="h3 mb-6">A few things that fill the rest of my week.</h3>
-            <div className="flex flex-col gap-8">
+            <div className="grid grid-cols-1 gap-x-12 gap-y-8 md:grid-cols-2">
               {[
                 { t: "Mentoring", d: "I mentor early-career designers, design students and career changers.", icon: GraduationCap },
                 { t: "Volunteering", d: "I've volunteered with Make A Difference (Non-profit), teaching under privileged children and served as Secretary of Javelina Students Sustainability during my master's.", icon: HeartHandshake },
