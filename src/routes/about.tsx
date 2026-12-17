@@ -1,10 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
-import Autoplay from "embla-carousel-autoplay";
+import { useEffect, useState } from "react";
 import { Phone, Mail, Linkedin, Download, Camera, UtensilsCrossed, Coffee, Footprints, GraduationCap, HeartHandshake, Music, type LucideIcon } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
-import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext, CarouselDots } from "@/components/ui/carousel";
+import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext, CarouselDots, type CarouselApi } from "@/components/ui/carousel";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ProtectedImage } from "@/components/ProtectedImage";
 import portrait from "@/assets/about-portrait.jpg";
@@ -172,8 +171,8 @@ function OutsideWorkItem({ item }: { item: { t: string; d: string; icon: LucideI
 }
 
 function AboutPage() {
-  const autoplay = useRef(Autoplay({ delay: 2500, playOnInit: false, stopOnInteraction: false, stopOnMouseEnter: true }));
-  const lowerAutoplay = useRef(Autoplay({ delay: 2500, playOnInit: false, stopOnInteraction: false, stopOnMouseEnter: true }));
+  const [upperPhotoApi, setUpperPhotoApi] = useState<CarouselApi>();
+  const [lowerPhotoApi, setLowerPhotoApi] = useState<CarouselApi>();
   const [photosPlaying, setPhotosPlaying] = useState(false);
 
   useEffect(() => {
@@ -185,11 +184,13 @@ function AboutPage() {
   }, []);
 
   useEffect(() => {
-    for (const plugin of [autoplay.current, lowerAutoplay.current]) {
-      if (photosPlaying) plugin.play();
-      else plugin.stop();
-    }
-  }, [photosPlaying]);
+    if (!photosPlaying || !upperPhotoApi || !lowerPhotoApi) return;
+    const timer = window.setInterval(() => {
+      upperPhotoApi.scrollNext();
+      lowerPhotoApi.scrollNext();
+    }, 2500);
+    return () => window.clearInterval(timer);
+  }, [photosPlaying, upperPhotoApi, lowerPhotoApi]);
 
   return (
     <SiteLayout>
@@ -476,7 +477,7 @@ function AboutPage() {
         <p className="eyebrow mb-8">OTHER THAN DESIGN&nbsp;</p>
         <Carousel
           opts={{ loop: true, align: "start" }}
-          plugins={[autoplay.current]}
+          setApi={setUpperPhotoApi}
           className="w-full"
           aria-label="Photo row scrolling left"
         >
@@ -490,7 +491,7 @@ function AboutPage() {
         </Carousel>
         <Carousel
           opts={{ loop: true, align: "start", direction: "rtl" }}
-          plugins={[lowerAutoplay.current]}
+          setApi={setLowerPhotoApi}
           dir="rtl"
           className="mt-6 w-full"
           aria-label="Photo row scrolling right"
