@@ -151,7 +151,7 @@ const outsideWorkItems = [
   { t: "Mentoring", d: "I mentor early-career designers, design students and career changers.", icon: GraduationCap },
   { t: "Volunteering", d: "I've volunteered with Make A Difference (Non-profit), teaching under privileged children and served as Secretary of Javelina Students Sustainability during my master's.", icon: HeartHandshake },
   { t: "Tea, always", d: "An even bigger tea lover. Conversations go better over a cup, and it is the reason I know the tea shops near me.", icon: Coffee },
-  { t: "Travel", d: "I love traveling, hiking, kayaking being close to the nature apart from going to various cities. ", icon: Footprints },
+  { t: "Travel", d: "I love traveling, hiking, kayaking being close to the nature by visiting national parks, apart from going to various cities. ", icon: Footprints },
   { t: "Behind the camera", d: "I click the city ,subway platforms, food, sunsets, moon rise and anything and everything which my eyes find beautiful.", icon: Camera },
   { t: "Music", d: "My day feels incomplete without music. Jazz, indie, Bollywood, Indian classical, R&B, instrumental: my playlist has no single genre, and neither do I. I catch three or four concerts a year.", icon: Music },
   { t: "Food first", d: "I'm a big foodie and love cooking. I believe you only really know a place once you've explored its regional food. I take my research seriously.", icon: UtensilsCrossed },
