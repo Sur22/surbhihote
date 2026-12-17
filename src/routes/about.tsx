@@ -439,7 +439,7 @@ function AboutPage() {
 
           <TabsContent value="got-into-design" className="mt-7">
             <div className="max-w-3xl">
-              <h3 className="h3 mb-6">I started as a developer and followed the question before the code.</h3>
+              <h3 className="h3 mb-6">I started as a developer and <span className="md:whitespace-nowrap">followed the question before the code.</span></h3>
               <p className="text-lg leading-relaxed text-foreground/85">
                 I was always drawing, painting or taking photos as a kid. After studying engineering and working as a developer, I found design was where my technical and creative sides finally fit together. I used to write the code. Now I'm the designer asking engineers to move something two pixels to the left. I understand both sides of that conversation.
               </p>
