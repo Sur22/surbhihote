@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Phone, Mail, Linkedin, Download, Camera, UtensilsCrossed, Coffee, Footprints, GraduationCap, HeartHandshake, Music, type LucideIcon } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
@@ -83,37 +83,71 @@ export const Route = createFileRoute("/about")({
   component: AboutPage,
 });
 
-const galleryImages = [
-  { src: g7, alt: "City skyline at night with full moon" },
-  { src: g8, alt: "Skyscrapers from below against blue sky" },
-  { src: g9, alt: "Black-and-white photograph of a New York City subway platform with a train and station signs" },
+type CarouselPhoto = { src: string; alt: string; caption?: string };
+
+const galleryImages: CarouselPhoto[] = [
+  { src: g7, alt: "City skyline at night with full moon", caption: "Times Square, NYC 🌃🌕" },
+  { src: g8, alt: "Skyscrapers from below against blue sky", caption: "Midtown Manhattan 🏙️☁️" },
+  { src: g9, alt: "Black-and-white photograph of a New York City subway platform with a train and station signs", caption: "NYC, Subway 🚇" },
   { src: g10, alt: "Geodesic sphere facade glowing at sunset with palm tree silhouettes" },
   { src: g11, alt: "Aerial view of a bright sunset above layered clouds" },
   { src: nycStreetTaxi.url, alt: "New York City street with glass skyscrapers and a yellow taxi" },
   { src: g12, alt: "Dramatic sunset with the sun peeking through dark clouds above a city skyline" },
-  { src: ramenKaraage.url, alt: "Bowl of ramen topped with fried chicken, a soft-boiled egg and scallions" },
+  { src: ramenKaraage.url, alt: "Bowl of ramen topped with fried chicken, a soft-boiled egg and scallions", caption: "Muteki Ramen- My fav Japanese Spot 🍜🥢" },
   { src: mountainAerial.url, alt: "Aerial view of snow-dusted mountain ridges from an airplane window" },
   { src: curryBasil.url, alt: "Metal bowl of orange curry noodle soup garnished with basil and lime" },
   { src: crescentMoon.url, alt: "Crescent moon showing lunar surface texture against a dark night sky" },
   { src: fishWildRice.url, alt: "Plated fish fillet with herbs and cherry tomatoes, served with wild rice and a green salad" },
   { src: kayakFjord.url, alt: "Bow of a yellow kayak with a red dry bag, paddling on a fjord" },
-  { src: cheesecakeBerries.url, alt: "Slice of cheesecake with berry compote, blueberries and mint" },
-  { src: nycRiverMural.url, alt: "Illustrated waterfall and greenery painted across a New York City pedestrian plaza between skyscrapers" },
+  { src: cheesecakeBerries.url, alt: "Slice of cheesecake with berry compote, blueberries and mint", caption: "Homemade Greek Yogurt Cheese cake, Ask me for the healthy dessert recipes if you has a sweet tooth 🍰🫐" },
+  { src: nycRiverMural.url, alt: "Illustrated waterfall and greenery painted across a New York City pedestrian plaza between skyscrapers", caption: "NYC with my perspective 🎨🏙️" },
   { src: roadSunsetStorm.url, alt: "Sunset glow behind towering storm clouds over a two-lane road lined with tree silhouettes" },
 ];
 
-const upperGalleryImages = [
+const upperGalleryImages: CarouselPhoto[] = [
   ...galleryImages.slice(0, 8),
-  { src: forestTreeRoots.url, alt: "Surbhi standing beside the sprawling roots of a fallen tree in a forest" },
+  { src: forestTreeRoots.url, alt: "Surbhi standing beside the sprawling roots of a fallen tree in a forest", caption: "Sequia National Park 🌲🥾" },
   { src: mountainOverlookSelfie.url, alt: "Surbhi wearing sunglasses at a mountain overlook beneath a blue sky" },
   { src: concertArenaScreen.url, alt: "Concert arena with a performer displayed on a brightly lit stage screen" },
 ];
 
-const lowerGalleryImages = [
+const lowerGalleryImages: CarouselPhoto[] = [
   ...galleryImages.slice(8),
   { src: concertGuitarist.url, alt: "Guitarist in a red outfit performing under colorful concert lights" },
   { src: graniteValleyOverlook.url, alt: "Surbhi sitting on rocks above a valley framed by granite cliffs" },
 ];
+
+function CaptionedPhoto({ photo }: { photo: CarouselPhoto }) {
+  const [open, setOpen] = useState(false);
+  const captionId = useId();
+  const image = <ProtectedImage src={photo.src} alt={photo.alt} wrapperClassName="rounded-sm aspect-[4/5]" />;
+
+  if (!photo.caption) return image;
+
+  return (
+    <div className="relative" dir="ltr">
+      <button
+        type="button"
+        aria-label={photo.alt}
+        aria-describedby={open ? captionId : undefined}
+        className="block w-full rounded-sm text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+        onMouseEnter={() => setOpen(true)}
+        onMouseLeave={() => setOpen(false)}
+        onFocus={() => setOpen(true)}
+        onBlur={() => setOpen(false)}
+        onClick={(event) => { if (event.detail > 0) setOpen(true); }}
+        onKeyDown={(event) => { if (event.key === "Escape") setOpen(false); }}
+      >
+        {image}
+      </button>
+      {open && (
+        <div id={captionId} role="tooltip" className="pointer-events-none absolute left-1/2 top-1/2 z-10 w-max max-w-[calc(100%-16px)] -translate-x-1/2 -translate-y-1/2 rounded-[28px] bg-band/90 px-5 py-3 text-center text-sm leading-relaxed text-band-foreground shadow-sm sm:text-base">
+          {photo.caption}
+        </div>
+      )}
+    </div>
+  );
+}
 
 const services = [
   { n: "01", t: "Systems-Level Thinking", d: "I don't just design screens; I design scalable systems that bridge the gap between technical complexity and user needs." },
@@ -501,7 +535,7 @@ function AboutPage() {
           <CarouselContent>
             {upperGalleryImages.map((g) => (
               <CarouselItem key={g.src} className="basis-[calc(70%+4.8px)] sm:basis-[calc(35%+4.8px)] lg:basis-[calc(23.333333%+4.8px)]">
-                <ProtectedImage src={g.src} alt={g.alt} wrapperClassName="rounded-sm aspect-[4/5]" />
+                <CaptionedPhoto photo={g} />
               </CarouselItem>
             ))}
           </CarouselContent>
@@ -516,7 +550,7 @@ function AboutPage() {
           <CarouselContent className="ml-0 -mr-4">
             {lowerGalleryImages.map((g) => (
               <CarouselItem key={g.src} className="pl-0 pr-4 basis-[calc(70%+4.8px)] sm:basis-[calc(35%+4.8px)] lg:basis-[calc(23.333333%+4.8px)]">
-                <ProtectedImage src={g.src} alt={g.alt} wrapperClassName="rounded-sm aspect-[4/5]" />
+                <CaptionedPhoto photo={g} />
               </CarouselItem>
             ))}
           </CarouselContent>
