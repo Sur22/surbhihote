@@ -100,7 +100,7 @@ const galleryImages: CarouselPhoto[] = [
   { src: crescentMoon.url, alt: "Crescent moon showing lunar surface texture against a dark night sky" },
   { src: fishWildRice.url, alt: "Plated fish fillet with herbs and cherry tomatoes, served with wild rice and a green salad" },
   { src: kayakFjord.url, alt: "Bow of a yellow kayak with a red dry bag, paddling on a fjord" },
-  { src: cheesecakeBerries.url, alt: "Slice of cheesecake with berry compote, blueberries and mint", caption: "Homemade Greek Yogurt Cheese cake, Ask me for the healthy dessert recipes if you has a sweet tooth 🍰🫐" },
+  { src: cheesecakeBerries.url, alt: "Slice of cheesecake with berry compote, blueberries and mint", caption: "Homemade Greek Yogurt Cheese cake, Ask me for the healthy dessert recipes if you have a sweet tooth 🍰🫐" },
   { src: nycRiverMural.url, alt: "Illustrated waterfall and greenery painted across a New York City pedestrian plaza between skyscrapers", caption: "NYC with my perspective 🎨🏙️" },
   { src: roadSunsetStorm.url, alt: "Sunset glow behind towering storm clouds over a two-lane road lined with tree silhouettes", caption: "Sunset in Quebec, Canada 🌅🇨🇦" },
 ];
