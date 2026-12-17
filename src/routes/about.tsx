@@ -483,7 +483,7 @@ function AboutPage() {
         >
           <CarouselContent>
             {galleryImages.slice(0, galleryImages.length / 2).map((g) => (
-              <CarouselItem key={g.src} className="sm:basis-1/2 lg:basis-1/3">
+              <CarouselItem key={g.src} className="basis-[calc(70%+4.8px)] sm:basis-[calc(35%+4.8px)] lg:basis-[calc(23.333333%+4.8px)]">
                 <ProtectedImage src={g.src} alt={g.alt} wrapperClassName="rounded-sm aspect-[4/5]" />
               </CarouselItem>
             ))}
@@ -498,7 +498,7 @@ function AboutPage() {
         >
           <CarouselContent className="ml-0 -mr-4">
             {galleryImages.slice(galleryImages.length / 2).map((g) => (
-              <CarouselItem key={g.src} className="pl-0 pr-4 sm:basis-1/2 lg:basis-1/3">
+              <CarouselItem key={g.src} className="pl-0 pr-4 basis-[calc(70%+4.8px)] sm:basis-[calc(35%+4.8px)] lg:basis-[calc(23.333333%+4.8px)]">
                 <ProtectedImage src={g.src} alt={g.alt} wrapperClassName="rounded-sm aspect-[4/5]" />
               </CarouselItem>
             ))}
