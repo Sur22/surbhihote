@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Autoplay from "embla-carousel-autoplay";
 import { Phone, Mail, Linkedin, Download, Camera, UtensilsCrossed, Coffee, Footprints, GraduationCap, HeartHandshake, Music, type LucideIcon } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
@@ -172,7 +172,24 @@ function OutsideWorkItem({ item }: { item: { t: string; d: string; icon: LucideI
 }
 
 function AboutPage() {
-  const autoplay = useRef(Autoplay({ delay: 2500, stopOnInteraction: false, stopOnMouseEnter: true }));
+  const autoplay = useRef(Autoplay({ delay: 2500, playOnInit: false, stopOnInteraction: false, stopOnMouseEnter: true }));
+  const lowerAutoplay = useRef(Autoplay({ delay: 2500, playOnInit: false, stopOnInteraction: false, stopOnMouseEnter: true }));
+  const [photosPlaying, setPhotosPlaying] = useState(false);
+
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setPhotosPlaying(!motion.matches);
+    update();
+    motion.addEventListener("change", update);
+    return () => motion.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    for (const plugin of [autoplay.current, lowerAutoplay.current]) {
+      if (photosPlaying) plugin.play();
+      else plugin.stop();
+    }
+  }, [photosPlaying]);
 
   return (
     <SiteLayout>
@@ -461,15 +478,34 @@ function AboutPage() {
           opts={{ loop: true, align: "start" }}
           plugins={[autoplay.current]}
           className="w-full"
+          aria-label="Photo row scrolling left"
         >
           <CarouselContent>
-            {galleryImages.map((g) => (
+            {galleryImages.slice(0, galleryImages.length / 2).map((g) => (
               <CarouselItem key={g.src} className="sm:basis-1/2 lg:basis-1/3">
                 <ProtectedImage src={g.src} alt={g.alt} wrapperClassName="rounded-sm aspect-[4/5]" />
               </CarouselItem>
             ))}
           </CarouselContent>
         </Carousel>
+        <Carousel
+          opts={{ loop: true, align: "start", direction: "rtl" }}
+          plugins={[lowerAutoplay.current]}
+          dir="rtl"
+          className="mt-6 w-full"
+          aria-label="Photo row scrolling right"
+        >
+          <CarouselContent className="ml-0 -mr-4">
+            {galleryImages.slice(galleryImages.length / 2).map((g) => (
+              <CarouselItem key={g.src} className="pl-0 pr-4 sm:basis-1/2 lg:basis-1/3">
+                <ProtectedImage src={g.src} alt={g.alt} wrapperClassName="rounded-sm aspect-[4/5]" />
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+        </Carousel>
+        <Button type="button" variant="outline" className="mt-6" onClick={() => setPhotosPlaying((playing) => !playing)}>
+          {photosPlaying ? "Pause photos" : "Play photos"}
+        </Button>
       </section>
 
       <div className="mx-auto max-w-[1100px] px-6 md:px-10"><div className="rule" /></div>
