@@ -90,7 +90,7 @@ const galleryImages: CarouselPhoto[] = [
   { src: g7, alt: "City skyline at night with full moon", caption: "Times Square, NYC 🌃🌕" },
   { src: g8, alt: "Skyscrapers from below against blue sky", caption: "Midtown Manhattan 🏙️☁️" },
   { src: g9, alt: "Black-and-white photograph of a New York City subway platform with a train and station signs", caption: "NYC, Subway 🚇" },
-  { src: g10, alt: "Geodesic sphere facade glowing at sunset with palm tree silhouettes" },
+  { src: g10, alt: "Geodesic sphere facade glowing at sunset with palm tree silhouettes", caption: "Epcot Disneyland ,Florida 🌐🌴" },
   { src: g11, alt: "Aerial view of a bright sunset above layered clouds", caption: "sunset from the air 🌅✈️" },
   { src: nycStreetTaxi.url, alt: "New York City street with glass skyscrapers and a yellow taxi" },
   { src: g12, alt: "Dramatic sunset with the sun peeking through dark clouds above a city skyline", caption: "Sunset from my rooftop 🌇☁️" },
