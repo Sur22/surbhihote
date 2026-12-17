@@ -141,7 +141,7 @@ function CaptionedPhoto({ photo }: { photo: CarouselPhoto }) {
         {image}
       </button>
       {open && (
-        <div id={captionId} role="tooltip" className="pointer-events-none absolute left-1/2 top-1/2 z-10 w-max max-w-[calc(100%-16px)] -translate-x-1/2 -translate-y-1/2 rounded-[28px] bg-band/90 px-5 py-3 text-center text-sm leading-relaxed text-band-foreground shadow-sm sm:text-base">
+        <div id={captionId} role="tooltip" className="pointer-events-none absolute left-1/2 top-1/2 z-10 w-max max-w-[calc(100%-16px)] -translate-x-1/2 -translate-y-1/2 rounded-[28px] bg-band/50 px-5 py-3 text-center text-[10px] leading-relaxed text-band-foreground shadow-sm">
           {photo.caption}
         </div>
       )}
