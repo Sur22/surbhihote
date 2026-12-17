@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useId, useState } from "react";
-import { Phone, Mail, Linkedin, Download, Camera, UtensilsCrossed, Coffee, Footprints, GraduationCap, HeartHandshake, Music, type LucideIcon } from "lucide-react";
+import { Phone, Mail, Linkedin, Download, Camera, UtensilsCrossed, Coffee, Footprints, GraduationCap, HeartHandshake, Music, ArrowLeft, ArrowRight, type LucideIcon } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
 import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext, CarouselDots, type CarouselApi } from "@/components/ui/carousel";
@@ -225,6 +225,8 @@ function AboutPage() {
   const [upperPhotoApi, setUpperPhotoApi] = useState<CarouselApi>();
   const [lowerPhotoApi, setLowerPhotoApi] = useState<CarouselApi>();
   const [photosPlaying, setPhotosPlaying] = useState(false);
+  const [photosHovered, setPhotosHovered] = useState(false);
+  const [photosFocused, setPhotosFocused] = useState(false);
 
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -235,13 +237,13 @@ function AboutPage() {
   }, []);
 
   useEffect(() => {
-    if (!photosPlaying || !upperPhotoApi || !lowerPhotoApi) return;
+    if (!photosPlaying || photosHovered || photosFocused || !upperPhotoApi || !lowerPhotoApi) return;
     const timer = window.setInterval(() => {
       upperPhotoApi.scrollNext();
       lowerPhotoApi.scrollNext();
     }, 2500);
     return () => window.clearInterval(timer);
-  }, [photosPlaying, upperPhotoApi, lowerPhotoApi]);
+  }, [photosPlaying, photosHovered, photosFocused, upperPhotoApi, lowerPhotoApi]);
 
   return (
     <SiteLayout>
@@ -526,6 +528,14 @@ function AboutPage() {
       {/* Image Carousel */}
       <section className="mx-auto max-w-[1100px] px-6 md:px-10 py-16 md:py-24">
         <p className="eyebrow mb-8">OTHER THAN DESIGN&nbsp;</p>
+        <div
+          onMouseEnter={() => setPhotosHovered(true)}
+          onMouseLeave={() => setPhotosHovered(false)}
+          onFocusCapture={() => setPhotosFocused(true)}
+          onBlurCapture={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) setPhotosFocused(false);
+          }}
+        >
         <Carousel
           opts={{ loop: true, align: "start" }}
           setApi={setUpperPhotoApi}
@@ -555,9 +565,19 @@ function AboutPage() {
             ))}
           </CarouselContent>
         </Carousel>
-        <Button type="button" variant="outline" className="mt-6" onClick={() => setPhotosPlaying((playing) => !playing)}>
-          {photosPlaying ? "Pause photos" : "Play photos"}
-        </Button>
+        <div className="mt-4 flex justify-center gap-2">
+          <Button type="button" variant="ghost" size="icon" aria-label="Previous photos" onClick={() => {
+            setPhotosPlaying(false);
+            upperPhotoApi?.scrollPrev();
+            lowerPhotoApi?.scrollPrev();
+          }}><ArrowLeft className="size-4" /></Button>
+          <Button type="button" variant="ghost" size="icon" aria-label="Next photos" onClick={() => {
+            setPhotosPlaying(false);
+            upperPhotoApi?.scrollNext();
+            lowerPhotoApi?.scrollNext();
+          }}><ArrowRight className="size-4" /></Button>
+        </div>
+        </div>
       </section>
 
       <div className="mx-auto max-w-[1100px] px-6 md:px-10"><div className="rule" /></div>
