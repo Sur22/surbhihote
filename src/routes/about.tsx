@@ -28,6 +28,7 @@ import concertGuitarist from "@/assets/concert-guitarist.jpg.asset.json";
 import mountainOverlookSelfie from "@/assets/mountain-overlook-selfie.jpg.asset.json";
 import graniteValleyOverlook from "@/assets/granite-valley-overlook.jpg.asset.json";
 import concertArenaScreen from "@/assets/concert-arena-screen.jpg.asset.json";
+import chickenCurryBungalow from "@/assets/chicken-curry-bungalow.jpg.asset.json";
 import ampersandLogo from "@/assets/clients/ampersand.webp";
 import suuchiLogo from "@/assets/clients/suuchi.png";
 import spacewoodLogo from "@/assets/clients/spacewood.png";
@@ -109,6 +110,7 @@ const upperGalleryImages: CarouselPhoto[] = [
   { src: forestTreeRoots.url, alt: "Surbhi standing beside the sprawling roots of a fallen tree in a forest", caption: "Sequia National Park 🌲🥾" },
   { src: mountainOverlookSelfie.url, alt: "Surbhi wearing sunglasses at a mountain overlook beneath a blue sky" },
   { src: concertArenaScreen.url, alt: "Concert arena with a performer displayed on a brightly lit stage screen" },
+  { src: chickenCurryBungalow.url, alt: "Chicken curry garnished with herbs and a green pepper at Bungalow", caption: "Chicken Curry at Bungalow 🍛" },
 ];
 
 const lowerGalleryImages: CarouselPhoto[] = [
