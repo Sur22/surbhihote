@@ -122,7 +122,7 @@ const lowerGalleryImages: CarouselPhoto[] = [
 function CaptionedPhoto({ photo }: { photo: CarouselPhoto }) {
   const [open, setOpen] = useState(false);
   const captionId = useId();
-  const image = <ProtectedImage src={photo.src} alt={photo.alt} wrapperClassName="rounded-sm aspect-[4/5]" />;
+  const image = <ProtectedImage src={photo.src} alt={photo.alt} className="rounded-[8px]" wrapperClassName="rounded-[8px] aspect-[4/5]" />;
 
   if (!photo.caption) return image;
 
@@ -132,7 +132,7 @@ function CaptionedPhoto({ photo }: { photo: CarouselPhoto }) {
         type="button"
         aria-label={photo.alt}
         aria-describedby={open ? captionId : undefined}
-        className="block w-full rounded-sm text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+        className="block w-full rounded-[8px] text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
         onMouseEnter={() => setOpen(true)}
         onMouseLeave={() => setOpen(false)}
         onFocus={() => setOpen(true)}
@@ -534,6 +534,7 @@ function AboutPage() {
           onMouseEnter={() => setPhotosHovered(true)}
           onMouseLeave={() => setPhotosHovered(false)}
           onFocusCapture={() => setPhotosFocused(true)}
+          onClickCapture={() => setPhotosPlaying(false)}
           onBlurCapture={(event) => {
             if (!event.currentTarget.contains(event.relatedTarget)) setPhotosFocused(false);
           }}
@@ -546,7 +547,7 @@ function AboutPage() {
         >
           <CarouselContent>
             {upperGalleryImages.map((g) => (
-              <CarouselItem key={g.src} className="basis-[calc(70%+4.8px)] sm:basis-[calc(35%+4.8px)] lg:basis-[calc(23.333333%+4.8px)]">
+              <CarouselItem key={g.src} className="basis-[calc(49%+8.16px)] sm:basis-[calc(24.5%+8.16px)] lg:basis-[calc(16.333333%+8.16px)]">
                 <CaptionedPhoto photo={g} />
               </CarouselItem>
             ))}
@@ -561,13 +562,13 @@ function AboutPage() {
         >
           <CarouselContent className="ml-0 -mr-4">
             {lowerGalleryImages.map((g) => (
-              <CarouselItem key={g.src} className="pl-0 pr-4 basis-[calc(70%+4.8px)] sm:basis-[calc(35%+4.8px)] lg:basis-[calc(23.333333%+4.8px)]">
+              <CarouselItem key={g.src} className="pl-0 pr-4 basis-[calc(49%+8.16px)] sm:basis-[calc(24.5%+8.16px)] lg:basis-[calc(16.333333%+8.16px)]">
                 <CaptionedPhoto photo={g} />
               </CarouselItem>
             ))}
           </CarouselContent>
         </Carousel>
-        <div className="mt-4 flex justify-center gap-2">
+        <div className="hidden">
           <Button type="button" variant="ghost" size="icon" aria-label="Previous photos" onClick={() => {
             setPhotosPlaying(false);
             upperPhotoApi?.scrollPrev();
