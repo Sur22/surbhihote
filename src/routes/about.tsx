@@ -90,18 +90,18 @@ const galleryImages: CarouselPhoto[] = [
   { src: g8, alt: "Skyscrapers from below against blue sky", caption: "Midtown Manhattan 🏙️☁️" },
   { src: g9, alt: "Black-and-white photograph of a New York City subway platform with a train and station signs", caption: "NYC, Subway 🚇" },
   { src: g10, alt: "Geodesic sphere facade glowing at sunset with palm tree silhouettes" },
-  { src: g11, alt: "Aerial view of a bright sunset above layered clouds" },
+  { src: g11, alt: "Aerial view of a bright sunset above layered clouds", caption: "sunset from the air 🌅✈️" },
   { src: nycStreetTaxi.url, alt: "New York City street with glass skyscrapers and a yellow taxi" },
-  { src: g12, alt: "Dramatic sunset with the sun peeking through dark clouds above a city skyline" },
+  { src: g12, alt: "Dramatic sunset with the sun peeking through dark clouds above a city skyline", caption: "Sunset from my rooftop 🌇☁️" },
   { src: ramenKaraage.url, alt: "Bowl of ramen topped with fried chicken, a soft-boiled egg and scallions", caption: "Muteki Ramen- My fav Japanese Spot 🍜🥢" },
   { src: mountainAerial.url, alt: "Aerial view of snow-dusted mountain ridges from an airplane window" },
-  { src: curryBasil.url, alt: "Metal bowl of orange curry noodle soup garnished with basil and lime" },
+  { src: curryBasil.url, alt: "Metal bowl of orange curry noodle soup garnished with basil and lime", caption: "Elephant Ear, NYC my fav Thai place 🍜🫖" },
   { src: crescentMoon.url, alt: "Crescent moon showing lunar surface texture against a dark night sky" },
   { src: fishWildRice.url, alt: "Plated fish fillet with herbs and cherry tomatoes, served with wild rice and a green salad" },
   { src: kayakFjord.url, alt: "Bow of a yellow kayak with a red dry bag, paddling on a fjord" },
   { src: cheesecakeBerries.url, alt: "Slice of cheesecake with berry compote, blueberries and mint", caption: "Homemade Greek Yogurt Cheese cake, Ask me for the healthy dessert recipes if you has a sweet tooth 🍰🫐" },
   { src: nycRiverMural.url, alt: "Illustrated waterfall and greenery painted across a New York City pedestrian plaza between skyscrapers", caption: "NYC with my perspective 🎨🏙️" },
-  { src: roadSunsetStorm.url, alt: "Sunset glow behind towering storm clouds over a two-lane road lined with tree silhouettes" },
+  { src: roadSunsetStorm.url, alt: "Sunset glow behind towering storm clouds over a two-lane road lined with tree silhouettes", caption: "Sunset in Quebec, Canada 🌅🇨🇦" },
 ];
 
 const upperGalleryImages: CarouselPhoto[] = [
@@ -114,7 +114,7 @@ const upperGalleryImages: CarouselPhoto[] = [
 const lowerGalleryImages: CarouselPhoto[] = [
   ...galleryImages.slice(8),
   { src: concertGuitarist.url, alt: "Guitarist in a red outfit performing under colorful concert lights" },
-  { src: graniteValleyOverlook.url, alt: "Surbhi sitting on rocks above a valley framed by granite cliffs" },
+  { src: graniteValleyOverlook.url, alt: "Surbhi sitting on rocks above a valley framed by granite cliffs", caption: "Yosemite National Park 🏞️🥾" },
 ];
 
 function CaptionedPhoto({ photo }: { photo: CarouselPhoto }) {
