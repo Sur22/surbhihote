@@ -349,6 +349,40 @@ function AboutPage() {
 
       <div className="mx-auto max-w-[1100px] px-6 md:px-10"><div className="rule" /></div>
 
+      {/* Testimonials */}
+      <section className="mx-auto max-w-[1100px] px-6 md:px-10 py-16 md:py-24">
+        <p className="eyebrow mb-8">Testimonials</p>
+        <Carousel opts={{ loop: true }} className="relative group">
+          <CarouselContent>
+            {testimonials.map((t) => (
+              <CarouselItem key={t.name + t.role} className="flex items-center justify-center">
+                <figure className="flex h-full w-full flex-col border border-border rounded-sm p-6 md:p-10">
+                  <blockquote className="max-w-[860px] font-serif text-xl leading-relaxed text-foreground/90">
+                    {t.paragraphs.map((p, i) => (
+                      <p key={p} className={i > 0 ? "mt-5" : undefined}>
+                        {i === 0 ? "\u201C" : ""}
+                        {p}
+                        {i === t.paragraphs.length - 1 ? "\u201D" : ""}
+                      </p>
+                    ))}
+                  </blockquote>
+                  <figcaption className="mt-auto pt-8">
+                    <div className="rule mb-4" />
+                    <p className="font-serif text-lg">{t.name}</p>
+                    <p className="text-sm text-foreground/60">{t.role}</p>
+                  </figcaption>
+                </figure>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselPrevious className="-left-6 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+          <CarouselNext className="-right-6 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+          <CarouselDots />
+        </Carousel>
+      </section>
+
+      <div className="mx-auto max-w-[1100px] px-6 md:px-10"><div className="rule" /></div>
+
       {/* More about me */}
       <section id="more-about-me" className="mx-auto max-w-[1100px] px-6 md:px-10 py-16 md:py-24">
         <div className="mb-12">
@@ -453,40 +487,6 @@ function AboutPage() {
             </div>
           </TabsContent>
         </Tabs>
-      </section>
-
-      <div className="mx-auto max-w-[1100px] px-6 md:px-10"><div className="rule" /></div>
-
-      {/* Testimonials */}
-      <section className="mx-auto max-w-[1100px] px-6 md:px-10 py-16 md:py-24">
-        <p className="eyebrow mb-8">Testimonials</p>
-        <Carousel opts={{ loop: true }} className="relative group">
-          <CarouselContent>
-            {testimonials.map((t) => (
-              <CarouselItem key={t.name + t.role} className="flex items-center justify-center">
-                <figure className="flex h-full w-full flex-col border border-border rounded-sm p-6 md:p-10">
-                  <blockquote className="max-w-[860px] font-serif text-xl leading-relaxed text-foreground/90">
-                    {t.paragraphs.map((p, i) => (
-                      <p key={p} className={i > 0 ? "mt-5" : undefined}>
-                        {i === 0 ? "\u201C" : ""}
-                        {p}
-                        {i === t.paragraphs.length - 1 ? "\u201D" : ""}
-                      </p>
-                    ))}
-                  </blockquote>
-                  <figcaption className="mt-auto pt-8">
-                    <div className="rule mb-4" />
-                    <p className="font-serif text-lg">{t.name}</p>
-                    <p className="text-sm text-foreground/60">{t.role}</p>
-                  </figcaption>
-                </figure>
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-          <CarouselPrevious className="-left-6 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-          <CarouselNext className="-right-6 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-          <CarouselDots />
-        </Carousel>
       </section>
 
       <div className="mx-auto max-w-[1100px] px-6 md:px-10"><div className="rule" /></div>
