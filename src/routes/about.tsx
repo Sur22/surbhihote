@@ -98,7 +98,7 @@ const galleryImages: CarouselPhoto[] = [
   { src: mountainAerial.url, alt: "Aerial view of snow-dusted mountain ridges from an airplane window" },
   { src: curryBasil.url, alt: "Metal bowl of orange curry noodle soup garnished with basil and lime", caption: "Elephant Ear, NYC my fav Thai place 🍜🫖" },
   { src: crescentMoon.url, alt: "Crescent moon showing lunar surface texture against a dark night sky" },
-  { src: fishWildRice.url, alt: "Plated fish fillet with herbs and cherry tomatoes, served with wild rice and a green salad", caption: "Local Food - Gaspe, Canada\nFresh cod with wild rice" },
+  { src: fishWildRice.url, alt: "Plated fish fillet with herbs and cherry tomatoes, served with wild rice and a green salad", caption: "Local Food - Gaspe, Canada 🇨🇦\nFresh cod with wild rice 🐟🍚" },
   { src: kayakFjord.url, alt: "Bow of a yellow kayak with a red dry bag, paddling on a fjord" },
   { src: cheesecakeBerries.url, alt: "Slice of cheesecake with berry compote, blueberries and mint", caption: "Homemade Greek Yogurt Cheese cake, Ask me for the healthy dessert recipes if you have a sweet tooth 🍰🫐" },
   { src: nycRiverMural.url, alt: "Illustrated waterfall and greenery painted across a New York City pedestrian plaza between skyscrapers", caption: "NYC with my perspective 🎨🏙️" },
