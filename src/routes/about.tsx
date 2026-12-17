@@ -23,6 +23,11 @@ import crescentMoon from "@/assets/crescent-moon.jpg.asset.json";
 import kayakFjord from "@/assets/kayak-fjord.jpg.asset.json";
 import nycRiverMural from "@/assets/nyc-river-mural.jpg.asset.json";
 import roadSunsetStorm from "@/assets/road-sunset-storm.jpg.asset.json";
+import forestTreeRoots from "@/assets/forest-tree-roots.jpg.asset.json";
+import concertGuitarist from "@/assets/concert-guitarist.jpg.asset.json";
+import mountainOverlookSelfie from "@/assets/mountain-overlook-selfie.jpg.asset.json";
+import graniteValleyOverlook from "@/assets/granite-valley-overlook.jpg.asset.json";
+import concertArenaScreen from "@/assets/concert-arena-screen.jpg.asset.json";
 import ampersandLogo from "@/assets/clients/ampersand.webp";
 import suuchiLogo from "@/assets/clients/suuchi.png";
 import spacewoodLogo from "@/assets/clients/spacewood.png";
@@ -97,6 +102,18 @@ const galleryImages = [
   { src: roadSunsetStorm.url, alt: "Sunset glow behind towering storm clouds over a two-lane road lined with tree silhouettes" },
 ];
 
+const upperGalleryImages = [
+  ...galleryImages.slice(0, 8),
+  { src: forestTreeRoots.url, alt: "Surbhi standing beside the sprawling roots of a fallen tree in a forest" },
+  { src: mountainOverlookSelfie.url, alt: "Surbhi wearing sunglasses at a mountain overlook beneath a blue sky" },
+  { src: concertArenaScreen.url, alt: "Concert arena with a performer displayed on a brightly lit stage screen" },
+];
+
+const lowerGalleryImages = [
+  ...galleryImages.slice(8),
+  { src: concertGuitarist.url, alt: "Guitarist in a red outfit performing under colorful concert lights" },
+  { src: graniteValleyOverlook.url, alt: "Surbhi sitting on rocks above a valley framed by granite cliffs" },
+];
 
 const services = [
   { n: "01", t: "Systems-Level Thinking", d: "I don't just design screens; I design scalable systems that bridge the gap between technical complexity and user needs." },
@@ -482,7 +499,7 @@ function AboutPage() {
           aria-label="Photo row scrolling left"
         >
           <CarouselContent>
-            {galleryImages.slice(0, galleryImages.length / 2).map((g) => (
+            {upperGalleryImages.map((g) => (
               <CarouselItem key={g.src} className="basis-[calc(70%+4.8px)] sm:basis-[calc(35%+4.8px)] lg:basis-[calc(23.333333%+4.8px)]">
                 <ProtectedImage src={g.src} alt={g.alt} wrapperClassName="rounded-sm aspect-[4/5]" />
               </CarouselItem>
@@ -497,7 +514,7 @@ function AboutPage() {
           aria-label="Photo row scrolling right"
         >
           <CarouselContent className="ml-0 -mr-4">
-            {galleryImages.slice(galleryImages.length / 2).map((g) => (
+            {lowerGalleryImages.map((g) => (
               <CarouselItem key={g.src} className="pl-0 pr-4 basis-[calc(70%+4.8px)] sm:basis-[calc(35%+4.8px)] lg:basis-[calc(23.333333%+4.8px)]">
                 <ProtectedImage src={g.src} alt={g.alt} wrapperClassName="rounded-sm aspect-[4/5]" />
               </CarouselItem>
