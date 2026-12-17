@@ -383,6 +383,42 @@ function AboutPage() {
 
       <div className="mx-auto max-w-[1100px] px-6 md:px-10"><div className="rule" /></div>
 
+      {/* Clients */}
+      <section className="mx-auto max-w-[1100px] px-6 md:px-10 py-16 md:py-24">
+        <div className="flex flex-col gap-8 md:gap-10">
+          <p className="eyebrow">Trusted by</p>
+          <div className="flex flex-wrap items-center gap-4 sm:gap-6 md:gap-8">
+            {[
+              { name: "Ampersand", src: ampersandLogo, dark: false },
+              { name: "Suuchi Inc.", src: suuchiLogo, dark: false },
+              { name: "Spacewood", src: spacewoodLogo, dark: true },
+              { name: "Make a Difference", src: madLogo, dark: false },
+              { name: "G.N. Computing", src: undefined, dark: false },
+            ].map((c) => (
+              <div
+                key={c.name}
+                className={`shrink-0 flex items-center justify-center h-14 md:h-16 px-3 rounded-sm ${c.dark ? "bg-black" : ""}`}
+              >
+                {c.src ? (
+                  <img
+                    src={c.src}
+                    alt={c.name}
+                    loading="lazy"
+                    className={`h-10 md:h-12 w-auto object-contain opacity-90 hover:opacity-100 transition-opacity ${c.name === "Spacewood" ? "scale-[0.8]" : ""}`}
+                  />
+                ) : (
+                  <span className="font-serif font-bold text-[1.875rem] md:text-[2.125rem] whitespace-nowrap opacity-90 hover:opacity-100 transition-opacity" style={{ color: "#4a6079" }}>
+                    {c.name}
+                  </span>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-[1100px] px-6 md:px-10"><div className="rule" /></div>
+
       {/* More about me */}
       <section id="more-about-me" className="mx-auto max-w-[1100px] px-6 md:px-10 py-16 md:py-24">
         <div className="mb-12">
@@ -487,42 +523,6 @@ function AboutPage() {
             </div>
           </TabsContent>
         </Tabs>
-      </section>
-
-      <div className="mx-auto max-w-[1100px] px-6 md:px-10"><div className="rule" /></div>
-
-      {/* Clients */}
-      <section className="mx-auto max-w-[1100px] px-6 md:px-10 py-16 md:py-24">
-        <div className="flex flex-col gap-8 md:gap-10">
-          <p className="eyebrow">Trusted by</p>
-          <div className="flex flex-wrap items-center gap-4 sm:gap-6 md:gap-8">
-            {[
-              { name: "Ampersand", src: ampersandLogo, dark: false },
-              { name: "Suuchi Inc.", src: suuchiLogo, dark: false },
-              { name: "Spacewood", src: spacewoodLogo, dark: true },
-              { name: "Make a Difference", src: madLogo, dark: false },
-              { name: "G.N. Computing", src: undefined, dark: false },
-            ].map((c) => (
-              <div
-                key={c.name}
-                className={`shrink-0 flex items-center justify-center h-14 md:h-16 px-3 rounded-sm ${c.dark ? "bg-black" : ""}`}
-              >
-                {c.src ? (
-                  <img
-                    src={c.src}
-                    alt={c.name}
-                    loading="lazy"
-                    className={`h-10 md:h-12 w-auto object-contain opacity-90 hover:opacity-100 transition-opacity ${c.name === "Spacewood" ? "scale-[0.8]" : ""}`}
-                  />
-                ) : (
-                  <span className="font-serif font-bold text-[1.875rem] md:text-[2.125rem] whitespace-nowrap opacity-90 hover:opacity-100 transition-opacity" style={{ color: "#4a6079" }}>
-                    {c.name}
-                  </span>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
       </section>
 
       <div className="mx-auto max-w-[1100px] px-6 md:px-10"><div className="rule" /></div>
