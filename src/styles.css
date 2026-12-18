@@ -188,9 +188,9 @@
   /* On ink the highlight takes the band's own dark blue-slate instead of the
      pale wash, so light cell text keeps its contrast. */
   --cell-highlight: #222734;
-  /* On ink the same drop goes neutral black: a light grey would vanish against
-     the page, so the card keeps its lift through a theme flip. */
-  --card-shadow: #000000;
+  /* A faint light drop separates case-study cards from dark paper without
+     changing the light-theme shadow. */
+  --card-shadow: rgb(255 255 255 / 14%);
 
   --background: var(--paper);
   --foreground: var(--ink);
