@@ -113,8 +113,8 @@ const upperGalleryImages: CarouselPhoto[] = [
   { src: mountainOverlookSelfie.url, alt: "Surbhi wearing sunglasses at a mountain overlook beneath a blue sky" },
   { src: concertArenaScreen.url, alt: "Concert arena with a performer displayed on a brightly lit stage screen" },
   { src: chickenCurryBungalow.url, alt: "Chicken curry garnished with herbs and a green pepper at Bungalow", caption: "Chicken Curry at Bungalow 🍛" },
-  { src: seaKayak.url, alt: "View from the cockpit of a kayak paddling on open water with other kayakers ahead along a forested coastline" },
-  { src: skylineEqualizer.url, alt: "Music player screen showing Empire State of Mind over a city skyline at sunset reflected in water" },
+  { src: seaKayak.url, alt: "View from the cockpit of a kayak paddling on open water with other kayakers ahead along a forested coastline", caption: "Sea kayak 🛶" },
+  { src: skylineEqualizer.url, alt: "Music player screen showing Empire State of Mind over a city skyline at sunset reflected in water", caption: "Skyline equalizer 🎧🌆" },
 ];
 
 const lowerGalleryImages: CarouselPhoto[] = [
