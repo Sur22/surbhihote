@@ -465,13 +465,13 @@ function AboutPage() {
 
           <TabsContent value="best-work" className="mt-7">
             <div className="max-w-3xl">
-              <h3 className="h3 mb-6">Complex systems, small teams, and constraints that are real.</h3>
+              <h3 className="h3 mb-6">Complex systems and constraints that are real.</h3>
               <p className="whitespace-pre-line text-lg leading-relaxed text-foreground/85">
                 {`• Complex B2B products where several roles share one workflow
 • Data-heavy platforms that need to feel simple
 • Products still taking shape, whether that's 0 to 1 or a full redesign
 • Collaborative teams. I work closely with PMs, engineers, QA, sales and leadership to get things built.
-• New industries. I learned supply chain and TV advertising from scratch.`}
+• New industries - I learned supply chain and TV advertising from scratch`}
               </p>
             </div>
           </TabsContent>
