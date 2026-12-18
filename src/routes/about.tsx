@@ -122,7 +122,7 @@ const lowerGalleryImages: CarouselPhoto[] = [
 function CaptionedPhoto({ photo }: { photo: CarouselPhoto }) {
   const [open, setOpen] = useState(false);
   const captionId = useId();
-  const image = <ProtectedImage src={photo.src} alt={photo.alt} className="rounded-[8px]" wrapperClassName="rounded-[8px] aspect-[4/5] dark:border-[0.5px] dark:border-foreground" />;
+  const image = <ProtectedImage src={photo.src} alt={photo.alt} className="rounded-[8px]" wrapperClassName="rounded-[8px] aspect-[4/5] dark:border-[0.2px] dark:border-foreground" />;
 
   if (!photo.caption) return image;
 
