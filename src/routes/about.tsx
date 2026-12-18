@@ -29,6 +29,8 @@ import mountainOverlookSelfie from "@/assets/mountain-overlook-selfie.jpg.asset.
 import graniteValleyOverlook from "@/assets/granite-valley-overlook.jpg.asset.json";
 import concertArenaScreen from "@/assets/concert-arena-screen.jpg.asset.json";
 import chickenCurryBungalow from "@/assets/chicken-curry-bungalow.jpg.asset.json";
+import seaKayak from "@/assets/sea-kayak.jpg.asset.json";
+import skylineEqualizer from "@/assets/skyline-equalizer.png.asset.json";
 import ampersandLogo from "@/assets/clients/ampersand.webp";
 import suuchiLogo from "@/assets/clients/suuchi.png";
 import spacewoodLogo from "@/assets/clients/spacewood.png";
@@ -111,6 +113,8 @@ const upperGalleryImages: CarouselPhoto[] = [
   { src: mountainOverlookSelfie.url, alt: "Surbhi wearing sunglasses at a mountain overlook beneath a blue sky" },
   { src: concertArenaScreen.url, alt: "Concert arena with a performer displayed on a brightly lit stage screen" },
   { src: chickenCurryBungalow.url, alt: "Chicken curry garnished with herbs and a green pepper at Bungalow", caption: "Chicken Curry at Bungalow 🍛" },
+  { src: seaKayak.url, alt: "View from the cockpit of a kayak paddling on open water with other kayakers ahead along a forested coastline" },
+  { src: skylineEqualizer.url, alt: "Music player screen showing Empire State of Mind over a city skyline at sunset reflected in water" },
 ];
 
 const lowerGalleryImages: CarouselPhoto[] = [
