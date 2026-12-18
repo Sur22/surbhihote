@@ -533,7 +533,7 @@ function AboutPage() {
 
       {/* Image Carousel */}
       <section className="mx-auto max-w-[1100px] px-6 md:px-10 py-16 md:py-24">
-        <p className="eyebrow mb-8">OTHER THAN DESIGN&nbsp;</p>
+        <p className="eyebrow mb-8">OTHER THAN DESIGN - PHOTOGRAPHY | FOOD | TRAVEL I POV-ILLUSTRATIONS&nbsp;</p>
         <div
           onMouseEnter={() => setPhotosHovered(true)}
           onMouseLeave={() => setPhotosHovered(false)}
