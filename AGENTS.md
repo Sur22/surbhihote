@@ -15,3 +15,4 @@
 - Affiliate copy Solution stories live in a copy-only component using existing blue highlight tokens and artwork, so their content and placement stay independent of the original study.
 - Notifications copy page /work/atlas2 is an independent copy of the Notifications study with its own route file and data entry, so edits to one never affect the other.
 - Historical studies at /work/grid-mobile-archive and /work/fjord3 use isolated route and catalog snapshots, so retrieving old work never overwrites current studies.
+- Site fonts are self-hosted from `public/fonts` with `@font-face` rules in `src/styles.css`; preload only the homepage's LCP font so third-party font CSS never delays the first paint.

@@ -3,9 +3,9 @@ import { useEffect, useRef, useState } from "react";
 
 import heroBg from "@/assets/hero-section-background.png.asset.json";
 import solaceTilted from "@/assets/techpack-monitor-screen.png.asset.json";
-import solaceFull from "@/assets/techpack-monitor-mockup.png.asset.json";
-import affiliateDashboard from "@/assets/affiliate-dashboard-orders.png.asset.json";
-import atlasPhone from "@/assets/notification-banner-tilted.png";
+import solaceFull from "@/assets/techpack-monitor-mockup.webp.asset.json";
+import affiliateDashboard from "@/assets/affiliate-dashboard-orders.webp.asset.json";
+import atlasPhone from "@/assets/notification-banner-tilted.webp.asset.json";
 import { SiteLayout } from "@/components/SiteLayout";
 import { HeroParticleArt } from "@/components/HeroParticleArt";
 import { Button } from "@/components/ui/button";
@@ -133,6 +133,7 @@ function CaseStudyArtwork({
               width={1920}
               height={1080}
               loading="lazy"
+              decoding="async"
               className="block w-full h-auto"
             />
           </div>
@@ -152,6 +153,7 @@ function CaseStudyArtwork({
             width={1460}
             height={1077}
             loading="lazy"
+            decoding="async"
             className="absolute top-[calc(50%_-_2.9px)] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[103.5%] max-w-none h-auto object-contain transition-transform duration-[1200ms] group-hover:scale-[1.02] sm:w-[77.6%] md:hidden"
           />
           <img
@@ -160,6 +162,7 @@ function CaseStudyArtwork({
             width={1460}
             height={1077}
             loading="lazy"
+            decoding="async"
             className={`absolute bottom-[-35.6px] left-1/2 -translate-x-1/2 w-[103.5%] max-w-none h-auto hidden md:block ${compact ? "md:h-[342px]" : ""} object-contain transition-transform duration-[1200ms] group-hover:scale-[1.02]`}
           />
         </div>
@@ -179,11 +182,12 @@ function CaseStudyArtwork({
            old ones times 722/976, the ratio that keeps that height. */
         <div className="relative z-10 h-full">
           <img
-            src={atlasPhone}
+            src={atlasPhone.url}
             alt={c.title}
             width={649}
             height={976}
             loading="lazy"
+            decoding="async"
             className={`study-card-phone-shadow absolute bottom-[-20px] md:bottom-[-41.5px] left-1/2 -translate-x-1/2 w-[75.48%] h-auto sm:w-[56.76%] sm:max-h-[335px] md:max-h-none ${compact ? "md:w-auto md:h-[359.2px]" : "md:h-[299px]"} object-contain transition-transform duration-[1200ms] group-hover:scale-[1.02]`}
           />
         </div>
@@ -195,6 +199,7 @@ function CaseStudyArtwork({
             width={1400}
             height={1000}
             loading="lazy"
+            decoding="async"
             className={`${imageHeight} ${compact ? "w-[85%] mx-auto sm:w-[64%] md:w-[85%]" : c.slug === "fjord" ? "w-[90%] mx-auto sm:w-[68%] md:w-[90%]" : "w-full"} transition-transform duration-[1200ms] group-hover:scale-[1.02] rounded-[5%] ${c.slug === "atlas2" ? "object-contain" : "object-cover"}`}
           />
         </div>
@@ -348,7 +353,16 @@ export const Route = createFileRoute("/")({
       { name: "twitter:title", content: "Surbhi Hote | Lead Product Designer" },
       { name: "twitter:description", content: "Lead Product Designer with 8+ years designing and scaling complex B2B, SaaS, and enterprise products across web and mobile. Selected case studies in end-to-end, human-centered design." },
     ],
-    links: [{ rel: "canonical", href: "https://surbhihote.com/" }],
+    links: [
+      { rel: "canonical", href: "https://surbhihote.com/" },
+      {
+        rel: "preload",
+        as: "font",
+        href: "/fonts/crimson-text-latin-400-normal.woff2",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
+      },
+    ],
     scripts: [
       {
         type: "application/ld+json",
