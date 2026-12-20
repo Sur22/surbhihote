@@ -553,7 +553,7 @@ function AboutPage() {
         >
           <CarouselContent>
             {upperGalleryImages.map((g) => (
-              <CarouselItem key={g.src} className="basis-[calc(28.175%+11.492px)] sm:basis-[calc(14.0875%+11.492px)] lg:basis-[calc(9.3916665%+11.492px)]">
+              <CarouselItem key={g.src} className="basis-[calc(32.40125%+10.8158px)] sm:basis-[calc(16.200625%+10.8158px)] lg:basis-[calc(10.8004165%+10.8158px)]">
                 <CaptionedPhoto photo={g} />
               </CarouselItem>
             ))}
@@ -568,7 +568,7 @@ function AboutPage() {
         >
           <CarouselContent className="ml-0 -mr-4">
             {lowerGalleryImages.map((g) => (
-              <CarouselItem key={g.src} className="pl-0 pr-4 basis-[calc(28.175%+11.492px)] sm:basis-[calc(14.0875%+11.492px)] lg:basis-[calc(9.3916665%+11.492px)]">
+              <CarouselItem key={g.src} className="pl-0 pr-4 basis-[calc(32.40125%+10.8158px)] sm:basis-[calc(16.200625%+10.8158px)] lg:basis-[calc(10.8004165%+10.8158px)]">
                 <CaptionedPhoto photo={g} />
               </CarouselItem>
             ))}
