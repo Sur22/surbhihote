@@ -9,7 +9,6 @@ import {
   CarouselPrevious,
   CarouselNext,
   CarouselDots,
-  type CarouselApi,
 } from "@/components/ui/carousel";
 import * as React from "react";
 import g1 from "@/assets/gallery-1.jpg";
@@ -189,44 +188,6 @@ function carouselClipStyle(alt: string) {
   return { clipPath: `inset(${q[0]}% ${q[1]}% ${q[2]}% ${q[3]}% round 8px)` };
 }
 
-function GalleryCarousel({ title, count, children }: { title: string; count: number; children: React.ReactNode }) {
-  const [api, setApi] = React.useState<CarouselApi>();
-  const [playing, setPlaying] = React.useState(false);
-  const [hovered, setHovered] = React.useState(false);
-
-  React.useEffect(() => {
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setPlaying(!motion.matches);
-    update();
-    motion.addEventListener("change", update);
-    return () => motion.removeEventListener("change", update);
-  }, []);
-
-  React.useEffect(() => {
-    if (!api || count <= 1 || !playing || hovered) return;
-    const timer = window.setInterval(() => api.scrollNext(), 3000);
-    return () => window.clearInterval(timer);
-  }, [api, count, playing, hovered]);
-
-  return (
-    <Carousel
-      opts={{ loop: true }}
-      setApi={setApi}
-      className="relative group"
-      aria-label={`${title.trim()} images`}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      onPointerDownCapture={() => setPlaying(false)}
-      onClickCapture={() => setPlaying(false)}
-      onKeyDown={(event) => {
-        if (event.key === "ArrowLeft" || event.key === "ArrowRight") setPlaying(false);
-      }}
-    >
-      {children}
-    </Carousel>
-  );
-}
-
 function GalleryPage() {
   /* Arriving from another page with a #hash (e.g. the homepage link to the Grid
      Mobile App entry) needs the same retry loop the AI project pages use: the
@@ -362,7 +323,7 @@ function GalleryPage() {
                 <div className="absolute inset-0 backdrop-blur-2xl bg-white/15 border border-white/20 pointer-events-none" />
               )}
               {"images" in it ? (
-                <GalleryCarousel title={it.title} count={it.images.length}>
+                <Carousel opts={{ loop: true }} className="relative group" aria-label={`${it.title.trim()} images`}>
                   <CarouselContent>
                     {it.images.map((img, idx) => (
                   <CarouselItem key={idx} className="flex items-center justify-center">
@@ -403,7 +364,7 @@ function GalleryPage() {
                     </>
                   )}
                   {it.images.length > 1 && <CarouselDots />}
-                </GalleryCarousel>
+                </Carousel>
               ) : null}
             </div>
           </article>
