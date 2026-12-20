@@ -345,8 +345,27 @@ function GalleryPage() {
                           ))}
                         </div>
                       </CarouselItem>
-                    ) : it.images.map((img, idx) => (
+                    ) : it.images.map((img, idx) => it.title === "Voyager - AI Travel Assistant" && idx === 0 ? null : (
                   <CarouselItem key={idx} className="flex items-center justify-center">
+                    {it.title === "Voyager - AI Travel Assistant" && idx === 1 ? (
+                      <div className="relative w-[85%] pl-[8%] pb-[8%]">
+                        <img
+                          src={img.src}
+                          alt={img.alt}
+                          loading="lazy"
+                          decoding="async"
+                          style={carouselClipStyle(img.alt)}
+                          className="w-full h-auto object-contain"
+                        />
+                        <img
+                          src={voyagerWelcomeMockup.url}
+                          alt="Voyager — Banner mockup"
+                          loading="lazy"
+                          decoding="async"
+                          className="absolute bottom-0 left-0 z-10 w-[28%] h-auto object-contain"
+                        />
+                      </div>
+                    ) : (
                     <img
                       src={img.src}
                       alt={img.alt}
@@ -362,7 +381,6 @@ function GalleryPage() {
                         it.title === "Voyager - AI Travel Assistant"
                           ? "w-[85%] mx-auto"
                           : "w-full",
-                        it.title === "Voyager - AI Travel Assistant" && idx === 0 && "w-[22%]",
                         it.title === "Creator Hub" && idx === 0 && "w-[25.2%]",
                         it.title === "Creator Hub" && idx === 1 && "w-[72%]",
                         it.title === "Creator Hub" ||
@@ -371,6 +389,7 @@ function GalleryPage() {
                           : ""
                       )}
                     />
+                    )}
                   </CarouselItem>
                     ))}
                   </CarouselContent>
