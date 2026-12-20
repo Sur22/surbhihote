@@ -292,7 +292,7 @@ function GalleryPage() {
                   ? "relative bg-cover bg-center bg-no-repeat"
                   : "bg-secondary",
                 (it.title === "Data Visualization" || it.title === "Audience Builder") && "py-12",
-                it.title === "GSN Marketplace - A white label e-com for clients  " && "py-28",
+                it.title === "GSN Marketplace - A white label e-com for clients  " && "py-8 md:py-12",
                 (it.title === "Dashboard" || it.title === "Product Evolution\u00a0" || it.title === "Grid Mobile App" || it.title === "Creator Hub" || it.title === "Voyager - AI Travel Assistant") && "py-28"
               )}
               style={{
@@ -325,7 +325,26 @@ function GalleryPage() {
               {"images" in it ? (
                 <Carousel opts={{ loop: true }} className="relative group" aria-label={`${it.title.trim()} images`}>
                   <CarouselContent>
-                    {it.images.map((img, idx) => (
+                    {it.title === "GSN Marketplace - A white label e-com for clients  " ? (
+                      <CarouselItem>
+                        <div className="grid grid-cols-12 gap-y-6 px-6 md:px-10">
+                          {it.images.map((img, idx) => (
+                            <img
+                              key={img.alt}
+                              src={img.src}
+                              alt={img.alt}
+                              loading="lazy"
+                              decoding="async"
+                              style={carouselClipStyle(img.alt)}
+                              className={cn(
+                                "col-span-9 md:col-span-8 w-full h-auto object-contain rounded-[8px]",
+                                idx === 0 ? "col-start-1 row-start-1" : "col-start-4 md:col-start-5 row-start-2"
+                              )}
+                            />
+                          ))}
+                        </div>
+                      </CarouselItem>
+                    ) : it.images.map((img, idx) => (
                   <CarouselItem key={idx} className="flex items-center justify-center">
                     <img
                       src={img.src}
@@ -334,7 +353,6 @@ function GalleryPage() {
                       style={carouselClipStyle(img.alt)}
                       className={cn(
                         "h-auto object-contain",
-                        it.title === "GSN Marketplace - A white label e-com for clients  " ||
                         it.title === "Dashboard" ||
                         it.title === "Product Evolution\u00a0" ||
                         it.title === "Grid Mobile App" ||
@@ -348,8 +366,7 @@ function GalleryPage() {
                         it.title === "Creator Hub" && idx === 0 && "w-[25.2%]",
                         it.title === "Creator Hub" && idx === 1 && "w-[72%]",
                         it.title === "Creator Hub" ||
-                        it.title === "Data Visualization" ||
-                        it.title === "GSN Marketplace - A white label e-com for clients  "
+                        it.title === "Data Visualization"
                           ? "rounded-[8px]"
                           : ""
                       )}
@@ -357,13 +374,13 @@ function GalleryPage() {
                   </CarouselItem>
                     ))}
                   </CarouselContent>
-                  {it.images.length > 1 && (
+                  {it.images.length > 1 && it.title !== "GSN Marketplace - A white label e-com for clients  " && (
                     <>
                       <CarouselPrevious className="left-4 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                       <CarouselNext className="right-4 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                     </>
                   )}
-                  {it.images.length > 1 && <CarouselDots />}
+                  {it.images.length > 1 && it.title !== "GSN Marketplace - A white label e-com for clients  " && <CarouselDots />}
                 </Carousel>
               ) : null}
             </div>
