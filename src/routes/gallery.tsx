@@ -41,7 +41,7 @@ import voyagerItinerary from "@/assets/voyager-itinerary.png.asset.json";
 import voyagerItinerary2 from "@/assets/voyager-itinerary-2-sharp.png.asset.json";
 import voyagerMap from "@/assets/voyager-map.png.asset.json";
 import voyagerMap2 from "@/assets/voyager-map-2.png.asset.json";
-import voyagerMap3 from "@/assets/voyager-map-3.png.asset.json";
+import voyagerMap3 from "@/assets/voyager-map-3-sharp.png.asset.json";
 import overlay from "@/assets/overlay.png.asset.json";
 import gridMobileApp from "@/assets/grid-mobile-app.webp.asset.json";
 
