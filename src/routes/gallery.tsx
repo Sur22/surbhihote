@@ -391,7 +391,7 @@ function GalleryPage() {
                   height={887}
                   loading="lazy"
                   decoding="async"
-                  className="absolute inset-0 h-full w-full object-cover pointer-events-none"
+                  className="absolute inset-0 h-full w-full scale-[0.4] object-cover pointer-events-none"
                 />
               )}
               {"images" in it ? (
