@@ -35,6 +35,7 @@ import creatorHubAnalytics1 from "@/assets/creator-hub-analytics-v2.png.asset.js
 import creatorHubCreatePostNew from "@/assets/creator-hub-create-post-v2.png.asset.json";
 import creatorHubGradientBg from "@/assets/creator-hub-gradient-bg.png.asset.json";
 import creatorHubDottedRibbon from "@/assets/creator-hub-dotted-ribbon.png.asset.json";
+import voyagerFrostedGrid from "@/assets/voyager-frosted-square-grid.png.asset.json";
 import voyagerWelcome from "@/assets/voyager-welcome.png.asset.json";
 import voyagerWelcomeMockup from "@/assets/voyager-welcome-mockup.png.asset.json";
 import voyagerChat from "@/assets/voyager-chat-sharp.png.asset.json";
@@ -376,7 +377,22 @@ function GalleryPage() {
                 it.title === "Grid Mobile App" ||
                 it.title === "Creator Hub" ||
                 it.title === "Voyager - AI Travel Assistant") && (
-                <div className="absolute inset-0 backdrop-blur-2xl bg-white/15 border border-white/20 pointer-events-none" />
+                <div
+                  className="absolute inset-0 backdrop-blur-2xl bg-white/15 border border-white/20 pointer-events-none"
+                  style={it.title === "Creator Hub" ? { backdropFilter: "blur(2px)" } : undefined}
+                />
+              )}
+              {it.title === "Voyager - AI Travel Assistant" && (
+                <img
+                  src={voyagerFrostedGrid.url}
+                  alt=""
+                  data-testid="voyager-background-grid"
+                  width={1774}
+                  height={887}
+                  loading="lazy"
+                  decoding="async"
+                  className="absolute inset-0 h-full w-full object-cover pointer-events-none"
+                />
               )}
               {"images" in it ? (
                 <GalleryCarousel title={it.title}>
