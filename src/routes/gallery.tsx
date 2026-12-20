@@ -12,7 +12,7 @@ import {
   type CarouselApi,
 } from "@/components/ui/carousel";
 import * as React from "react";
-import g1 from "@/assets/gallery-1.jpg";
+import galleryHero from "@/assets/gallery-arches.png.asset.json";
 import travelAiBg from "@/assets/travel-ai-bg.png.asset.json";
 import g5 from "@/assets/gallery-5.png.asset.json";
 
@@ -260,8 +260,12 @@ function GalleryPage() {
       <section className="mx-auto max-w-[1100px] px-6 md:px-10 pt-10 md:pt-16 pb-16 md:pb-24">
         <div className="overflow-hidden rounded-sm bg-secondary shadow-xl relative">
           <img
-            src={g1}
-            alt="Gallery hero — studio archive"
+            src={galleryHero.url}
+            alt="Gallery hero — ivory arches with teal reflections"
+            width={1672}
+            height={941}
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-[20vh] md:h-[30vh] object-cover"
           />
           <img
