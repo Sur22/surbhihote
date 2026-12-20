@@ -376,12 +376,7 @@ function GalleryPage() {
                 it.title === "Grid Mobile App" ||
                 it.title === "Creator Hub" ||
                 it.title === "Voyager - AI Travel Assistant") && (
-                <div
-                  className={cn(
-                    "absolute inset-0 bg-white/15 border border-white/20 pointer-events-none",
-                    it.title === "Creator Hub" ? "backdrop-blur-[2px]" : "backdrop-blur-2xl"
-                  )}
-                />
+                <div className="absolute inset-0 backdrop-blur-2xl bg-white/15 border border-white/20 pointer-events-none" />
               )}
               {"images" in it ? (
                 <GalleryCarousel title={it.title}>
