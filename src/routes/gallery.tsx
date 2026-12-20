@@ -1,7 +1,6 @@
 import { cn } from "@/lib/utils";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/SiteLayout";
-import { Button } from "@/components/ui/button";
 
 import {
   Carousel,
@@ -205,7 +204,7 @@ function GalleryCarousel({ title, count, children }: { title: string; count: num
 
   React.useEffect(() => {
     if (!api || count <= 1 || !playing || hovered) return;
-    const timer = window.setInterval(() => api.scrollNext(), 2000);
+    const timer = window.setInterval(() => api.scrollNext(), 3000);
     return () => window.clearInterval(timer);
   }, [api, count, playing, hovered]);
 
@@ -217,31 +216,13 @@ function GalleryCarousel({ title, count, children }: { title: string; count: num
       aria-label={`${title.trim()} images`}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      onPointerDownCapture={(event) => {
-        if ((event.target as HTMLElement).closest("button[data-playback]") === null) setPlaying(false);
-      }}
-      onClickCapture={(event) => {
-        if ((event.target as HTMLElement).closest("button[data-playback]") === null) setPlaying(false);
-      }}
+      onPointerDownCapture={() => setPlaying(false)}
+      onClickCapture={() => setPlaying(false)}
       onKeyDown={(event) => {
         if (event.key === "ArrowLeft" || event.key === "ArrowRight") setPlaying(false);
       }}
     >
       {children}
-      {count > 1 && (
-        <div className="mt-3 flex justify-center">
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            data-playback
-            aria-label={`${playing ? "Pause" : "Play"} ${title.trim()} slideshow`}
-            onClick={() => setPlaying((value) => !value)}
-          >
-            {playing ? "Pause slideshow" : "Play slideshow"}
-          </Button>
-        </div>
-      )}
     </Carousel>
   );
 }
