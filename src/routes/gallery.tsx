@@ -322,7 +322,22 @@ function GalleryPage() {
                 it.title === "Voyager - AI Travel Assistant") && (
                 <div className="absolute inset-0 backdrop-blur-2xl bg-white/15 border border-white/20 pointer-events-none" />
               )}
-              {"images" in it ? (
+              {it.title === "Data Visualization" ? (
+                <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-6 px-6 md:px-10" role="region" aria-label="Data Visualization tiles">
+                  {it.images.map((img) => (
+                    <div key={img.alt} className="flex aspect-[16/10] items-center justify-center">
+                      <img
+                        src={img.src}
+                        alt={img.alt}
+                        loading="lazy"
+                        decoding="async"
+                        style={carouselClipStyle(img.alt)}
+                        className="w-full h-auto max-h-full object-contain rounded-[8px]"
+                      />
+                    </div>
+                  ))}
+                </div>
+              ) : "images" in it ? (
                 <Carousel opts={{ loop: true }} className="relative group" aria-label={`${it.title.trim()} images`}>
                   <CarouselContent>
                     {it.images.map((img, idx) => (
@@ -338,7 +353,6 @@ function GalleryPage() {
                         it.title === "Dashboard" ||
                         it.title === "Product Evolution\u00a0" ||
                         it.title === "Grid Mobile App" ||
-                        it.title === "Data Visualization" ||
                         it.title === "Audience Builder" ||
                         it.title === "Creator Hub" ||
                         it.title === "Voyager - AI Travel Assistant"
@@ -348,7 +362,6 @@ function GalleryPage() {
                         it.title === "Creator Hub" && idx === 0 && "w-[25.2%]",
                         it.title === "Creator Hub" && idx === 1 && "w-[72%]",
                         it.title === "Creator Hub" ||
-                        it.title === "Data Visualization" ||
                         it.title === "GSN Marketplace - A white label e-com for clients  "
                           ? "rounded-[8px]"
                           : ""
