@@ -34,8 +34,6 @@ import creatorHubCreateDraftsInsights from "@/assets/creator-hub-create-drafts-i
 import creatorHubAnalytics1 from "@/assets/creator-hub-analytics-v2.png.asset.json";
 import creatorHubCreatePostNew from "@/assets/creator-hub-create-post-v2.png.asset.json";
 import creatorHubGradientBg from "@/assets/creator-hub-gradient-bg.png.asset.json";
-import creatorHubDottedRibbon from "@/assets/creator-hub-dotted-ribbon.png.asset.json";
-import voyagerFrostedGrid from "@/assets/voyager-frosted-square-grid.png.asset.json";
 import voyagerWelcome from "@/assets/voyager-welcome.png.asset.json";
 import voyagerWelcomeMockup from "@/assets/voyager-welcome-mockup.png.asset.json";
 import voyagerChat from "@/assets/voyager-chat-sharp.png.asset.json";
@@ -351,18 +349,6 @@ function GalleryPage() {
                       : {}),
               }}
             >
-              {it.title === "Creator Hub" && (
-                <img
-                  src={creatorHubDottedRibbon.url}
-                  alt=""
-                  data-testid="creator-hub-background-ribbon"
-                  width={1920}
-                  height={640}
-                  loading="lazy"
-                  decoding="async"
-                  className="absolute inset-0 h-full w-full object-contain pointer-events-none"
-                />
-              )}
               {it.title === "Voyager - AI Travel Assistant" && (
                 <div
                   className="absolute inset-0 bg-cover bg-center bg-no-repeat"
@@ -379,19 +365,6 @@ function GalleryPage() {
                 it.title === "Voyager - AI Travel Assistant") && (
                 <div
                   className="absolute inset-0 backdrop-blur-2xl bg-white/15 border border-white/20 pointer-events-none"
-                  style={it.title === "Creator Hub" ? { backdropFilter: "blur(2px)" } : undefined}
-                />
-              )}
-              {it.title === "Voyager - AI Travel Assistant" && (
-                <img
-                  src={voyagerFrostedGrid.url}
-                  alt=""
-                  data-testid="voyager-background-grid"
-                  width={1774}
-                  height={887}
-                  loading="lazy"
-                  decoding="async"
-                  className="absolute inset-0 h-full w-full object-cover pointer-events-none"
                 />
               )}
               {"images" in it ? (
