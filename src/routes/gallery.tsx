@@ -34,6 +34,7 @@ import creatorHubCreateDraftsInsights from "@/assets/creator-hub-create-drafts-i
 import creatorHubAnalytics1 from "@/assets/creator-hub-analytics-v2.png.asset.json";
 import creatorHubCreatePostNew from "@/assets/creator-hub-create-post-v2.png.asset.json";
 import creatorHubGradientBg from "@/assets/creator-hub-gradient-bg.png.asset.json";
+import creatorHubDottedRibbon from "@/assets/creator-hub-dotted-ribbon.png.asset.json";
 import voyagerWelcome from "@/assets/voyager-welcome.png.asset.json";
 import voyagerWelcomeMockup from "@/assets/voyager-welcome-mockup.png.asset.json";
 import voyagerChat from "@/assets/voyager-chat-sharp.png.asset.json";
@@ -349,6 +350,18 @@ function GalleryPage() {
                       : {}),
               }}
             >
+              {it.title === "Creator Hub" && (
+                <img
+                  src={creatorHubDottedRibbon.url}
+                  alt=""
+                  data-testid="creator-hub-background-ribbon"
+                  width={1920}
+                  height={640}
+                  loading="lazy"
+                  decoding="async"
+                  className="absolute inset-0 h-full w-full object-contain pointer-events-none"
+                />
+              )}
               {it.title === "Voyager - AI Travel Assistant" && (
                 <div
                   className="absolute inset-0 bg-cover bg-center bg-no-repeat"
