@@ -258,7 +258,7 @@ function GalleryPage() {
     <SiteLayout>
       {/* Hero */}
       <section className="mx-auto max-w-[1100px] px-6 md:px-10 pt-10 md:pt-16 pb-16 md:pb-24">
-        <div className="overflow-hidden rounded-sm bg-secondary shadow-xl relative">
+        <div className="overflow-hidden rounded-[10px] bg-secondary shadow-xl relative">
           <img
             src={galleryHero.url}
             alt="Gallery hero — ivory arches with teal reflections"
