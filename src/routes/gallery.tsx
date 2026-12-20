@@ -36,9 +36,9 @@ import creatorHubCreatePostNew from "@/assets/creator-hub-create-post-v2.png.ass
 import creatorHubGradientBg from "@/assets/creator-hub-gradient-bg.png.asset.json";
 import voyagerWelcome from "@/assets/voyager-welcome.png.asset.json";
 import voyagerWelcomeMockup from "@/assets/voyager-welcome-mockup.png.asset.json";
-import voyagerChat from "@/assets/voyager-chat.png.asset.json";
+import voyagerChat from "@/assets/voyager-chat-sharp.png.asset.json";
 import voyagerItinerary from "@/assets/voyager-itinerary.png.asset.json";
-import voyagerItinerary2 from "@/assets/voyager-itinerary-2.png.asset.json";
+import voyagerItinerary2 from "@/assets/voyager-itinerary-2-sharp.png.asset.json";
 import voyagerMap from "@/assets/voyager-map.png.asset.json";
 import voyagerMap2 from "@/assets/voyager-map-2.png.asset.json";
 import voyagerMap3 from "@/assets/voyager-map-3.png.asset.json";
