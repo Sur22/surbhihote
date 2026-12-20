@@ -292,8 +292,8 @@ function GalleryPage() {
                   ? "relative bg-cover bg-center bg-no-repeat"
                   : "bg-secondary",
                 (it.title === "Data Visualization" || it.title === "Audience Builder") && "py-12",
-                it.title === "GSN Marketplace - A white label e-com for clients  " && "py-8 md:py-12",
-                (it.title === "Dashboard" || it.title === "Product Evolution\u00a0" || it.title === "Grid Mobile App" || it.title === "Creator Hub" || it.title === "Voyager - AI Travel Assistant") && "py-28"
+                (it.title === "GSN Marketplace - A white label e-com for clients  " || it.title === "Product Evolution\u00a0") && "py-8 md:py-12",
+                (it.title === "Dashboard" || it.title === "Grid Mobile App" || it.title === "Creator Hub" || it.title === "Voyager - AI Travel Assistant") && "py-28"
               )}
               style={{
                 borderRadius: "2.4%",
@@ -325,7 +325,7 @@ function GalleryPage() {
               {"images" in it ? (
                 <Carousel opts={{ loop: true }} className="relative group" aria-label={`${it.title.trim()} images`}>
                   <CarouselContent>
-                    {it.title === "GSN Marketplace - A white label e-com for clients  " ? (
+                    {it.title === "GSN Marketplace - A white label e-com for clients  " || it.title === "Product Evolution\u00a0" ? (
                       <CarouselItem>
                         <div className="grid grid-cols-12 gap-y-6 px-6 md:px-10">
                           {it.images.map((img, idx) => (
@@ -337,7 +337,8 @@ function GalleryPage() {
                               decoding="async"
                               style={carouselClipStyle(img.alt)}
                               className={cn(
-                                "col-span-9 md:col-span-8 w-full h-auto object-contain rounded-[8px]",
+                                "col-span-9 md:col-span-8 w-full h-auto object-contain",
+                                it.title === "GSN Marketplace - A white label e-com for clients  " && "rounded-[8px]",
                                 idx === 0 ? "col-start-1 row-start-1" : "col-start-4 md:col-start-5 row-start-2"
                               )}
                             />
@@ -354,7 +355,6 @@ function GalleryPage() {
                       className={cn(
                         "h-auto object-contain",
                         it.title === "Dashboard" ||
-                        it.title === "Product Evolution\u00a0" ||
                         it.title === "Grid Mobile App" ||
                         it.title === "Data Visualization" ||
                         it.title === "Audience Builder" ||
@@ -374,13 +374,13 @@ function GalleryPage() {
                   </CarouselItem>
                     ))}
                   </CarouselContent>
-                  {it.images.length > 1 && it.title !== "GSN Marketplace - A white label e-com for clients  " && (
+                  {it.images.length > 1 && it.title !== "GSN Marketplace - A white label e-com for clients  " && it.title !== "Product Evolution\u00a0" && (
                     <>
                       <CarouselPrevious className="left-4 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                       <CarouselNext className="right-4 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                     </>
                   )}
-                  {it.images.length > 1 && it.title !== "GSN Marketplace - A white label e-com for clients  " && <CarouselDots />}
+                  {it.images.length > 1 && it.title !== "GSN Marketplace - A white label e-com for clients  " && it.title !== "Product Evolution\u00a0" && <CarouselDots />}
                 </Carousel>
               ) : null}
             </div>

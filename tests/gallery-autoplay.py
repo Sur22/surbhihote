@@ -13,7 +13,7 @@ async def main():
             region = page.get_by_role("region", name="Creator Hub images", exact=True)
             await expect(region.get_by_role("button", name="Go to slide 1", exact=True)).to_be_visible()
             await expect(page.get_by_role("button", name=__import__('re').compile(r"(?:Pause|Play).*slideshow"))).to_have_count(0)
-            titles = ["Creator Hub", "Voyager - AI Travel Assistant", "Data Visualization", "Product Evolution"]
+            titles = ["Creator Hub", "Voyager - AI Travel Assistant", "Data Visualization"]
             await page.mouse.move(0, 0)
             # Hovering and leaving must not start automatic playback.
             await region.hover()
@@ -26,7 +26,7 @@ async def main():
             for title, previous in zip(titles, before):
                 carousel = page.get_by_role("region", name=f"{title} images", exact=True)
                 await expect(carousel.get_by_role("button", name=f"Go to slide {previous + 1}", exact=True)).to_have_class(__import__('re').compile(r"\bw-4\b"))
-            print("PASS: all four multi-image carousels stay still for ten seconds")
+            print("PASS: all three multi-image carousels stay still for ten seconds")
             await region.get_by_role("button", name="Go to slide 2", exact=True).click()
             await expect(region.get_by_role("button", name="Go to slide 2", exact=True)).to_have_class(__import__('re').compile(r"\bw-4\b"))
             paused = await region.get_by_role("button", name="Go to slide", exact=False).evaluate_all("els => els.findIndex(el => el.classList.contains('w-4'))")
