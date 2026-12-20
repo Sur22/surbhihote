@@ -31,6 +31,7 @@ import concertArenaScreen from "@/assets/concert-arena-screen.jpg.asset.json";
 import chickenCurryBungalow from "@/assets/chicken-curry-bungalow.jpg.asset.json";
 import seaKayak from "@/assets/sea-kayak.jpg.asset.json";
 import skylineEqualizer from "@/assets/skyline-equalizer.png.asset.json";
+import vanGoghBrooklynBridge from "@/assets/van-gogh-brooklyn-bridge.png.asset.json";
 import ampersandLogo from "@/assets/clients/ampersand.webp";
 import suuchiLogo from "@/assets/clients/suuchi.png";
 import spacewoodLogo from "@/assets/clients/spacewood.png";
@@ -121,6 +122,7 @@ const lowerGalleryImages: CarouselPhoto[] = [
   ...galleryImages.slice(8),
   { src: concertGuitarist.url, alt: "Guitarist in a red outfit performing under colorful concert lights" },
   { src: graniteValleyOverlook.url, alt: "Surbhi sitting on rocks above a valley framed by granite cliffs", caption: "Yosemite National Park 🏞️🥾" },
+  { src: vanGoghBrooklynBridge.url, alt: "Brooklyn Bridge beneath a swirling orange and purple sky in Van Gogh style", caption: "Van Gogh style Brooklyn Bridge" },
 ];
 
 function CaptionedPhoto({ photo }: { photo: CarouselPhoto }) {
