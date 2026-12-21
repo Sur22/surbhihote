@@ -12,6 +12,11 @@ import { mcpPlugin } from "@lovable.dev/mcp-js/stacks/tanstack/vite";
 export default defineConfig({
   tanstackStart: {
     server: { entry: "server" },
+    // The homepage is identical for every visitor, so serve its rendered HTML
+    // directly instead of running SSR on every request. Keep discovery off so
+    // no other route is accidentally captured with visitor-specific state.
+    pages: [{ path: "/" }],
+    prerender: { enabled: true, autoStaticPathsDiscovery: false },
   },
   vite: {
     plugins: [mcpPlugin()],

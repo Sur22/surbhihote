@@ -16,3 +16,4 @@
 - Notifications copy page /work/atlas2 is an independent copy of the Notifications study with its own route file and data entry, so edits to one never affect the other.
 - Historical studies at /work/grid-mobile-archive and /work/fjord3 use isolated route and catalog snapshots, so retrieving old work never overwrites current studies.
 - Site fonts are self-hosted from `public/fonts` with `@font-face` rules in `src/styles.css`; preload only the homepage's LCP font so third-party font CSS never delays the first paint.
+- The homepage is prerendered at build time with automatic static-path discovery disabled; add another route only after confirming it is identical for every visitor, so per-visitor pages keep SSR.
