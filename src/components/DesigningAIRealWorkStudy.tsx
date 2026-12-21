@@ -27,13 +27,9 @@ export function DesigningAIRealWorkStudy() {
           )}
           <h2 className="h2 mb-8">{section.title}</h2>
           {section.id === "knowledge-assistant" && (
-            <div className="mb-10 grid gap-8 sm:grid-cols-2" aria-label="Project 01 results">
+            <div className="mb-10" aria-label="Project 01 results">
               <div>
-                <p className="font-serif text-6xl leading-tight text-azure md:text-7xl">92%</p>
-                <p className="mt-3 text-xl font-semibold text-foreground">Task success rate</p>
-              </div>
-              <div>
-                <p className="font-serif text-4xl leading-tight text-azure md:text-5xl">90 min → ~30 Min</p>
+                <p className="font-serif text-4xl leading-tight text-ai-project-metric md:text-5xl">90 min → ~30 Min</p>
                 <p className="mt-3 text-xl font-semibold text-foreground">Time on task</p>
               </div>
             </div>

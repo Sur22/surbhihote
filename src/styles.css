@@ -173,6 +173,7 @@
   /* The AI for Research panel's outline stays this blue in both themes, so it
      carries its own token instead of a colour written into the component. */
   --color-azure: var(--azure);
+  --color-ai-project-metric: var(--ai-project-metric);
   --color-decision-accent: var(--amber);
   --color-copy-orange-text: var(--copy-orange-text);
   /* The colour a text link lifts to on hover: the site's orange in both themes,
@@ -230,6 +231,7 @@
   /* The AI for Research panel's outline blue. Held in :root only, so a theme
      flip can never shift it. */
   --azure: #0068ff;
+  --ai-project-metric: #3d7da1;
   /* Its icon colour, likewise fixed: white on the blue disc in either theme. */
   --azure-foreground: #ffffff;
   /* The emotional-journey scale the Emotion row's discs borrow: crimson at the
