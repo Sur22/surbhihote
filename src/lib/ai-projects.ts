@@ -30,7 +30,7 @@ export const aiProjects: AIProject[] = [
   {
     slug: "designing-ai-for-real-work",
     index: "00",
-    title: "Designing AI Agents",
+    title: "Designing AI Agents | Conversational AI",
     subtitle: "Two internal AI experiences focused on trust, clarity, and making complex information actionable.",
     tags: ["AI PRODUCT DESIGN", "CONVERSATIONAL INTERFACES", "HUMAN-AI INTERACTION", "DATA VISUALIZATION"],
     description: "Two internal AI experiences focused on trust, clarity, and making complex information actionable.",
