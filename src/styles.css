@@ -316,7 +316,11 @@
   --secondary-foreground: var(--ink);
   --muted: oklch(0.22 0.018 70);
   --muted-foreground: oklch(0.62 0.02 70);
-  --accent: var(--clay);
+  /* On ink the accent takes the pale sky blue sampled off Surbhi's reference
+     (the hero name on dark paper) instead of the deeper clay blue, so it reads
+     light against the near-black page. The case-study discs keep their own
+     clay drops below. */
+  --accent: #76bfe2;
   --accent-foreground: var(--paper);
   --destructive: oklch(0.60 0.18 27);
   --destructive-foreground: var(--paper);
