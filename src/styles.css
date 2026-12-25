@@ -288,8 +288,7 @@
   --copy-orange-text: var(--amber);
   /* On ink the link hover takes the site's lighter amber so it stays legible. */
   --link-hover: var(--amber);
-  /* Dark theme page background sampled from Surbhi's uploaded upper menu bar reference. */
-  --paper: #13181c;
+  --paper: oklch(0.12 0.02 60);
   --ink: oklch(0.93 0.018 80);
   /* On ink every dark-mode blue — the accent, the case-study circles' drops,
      rings and phone shadow — takes the pale sky blue sampled off Surbhi's
