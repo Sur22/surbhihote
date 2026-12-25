@@ -21,8 +21,8 @@ const nav = [
    that makes the tint room to breathe is offset by an equal negative margin,
    so the words themselves never shift. The hover colour itself comes from
    navHoverClass, so a single page can lift to orange instead. */
-const navItemClass =
-  "-mx-2 rounded-md px-2 py-1 text-muted-foreground hover:bg-accent/10 transition-colors";
+const navBaseClass = "-mx-2 rounded-md px-2 py-1 hover:bg-accent/10 transition-colors";
+const navIdleTextClass = "text-nav-footer";
 
 /* Only the Notifications copy page hovers its links orange; every other page
    keeps the blue accent hover. */
@@ -66,7 +66,7 @@ function ThemeToggle({ hoverClass }: { hoverClass: string }) {
   return (
     <button
       onClick={toggle}
-      className={`group inline-flex h-8 w-8 -mx-[7px] items-center justify-center rounded-md text-muted-foreground ${hoverClass} hover:bg-accent/10 transition-colors`}
+      className={`group inline-flex h-8 w-8 -mx-[7px] items-center justify-center rounded-md ${navIdleTextClass} ${hoverClass} hover:bg-accent/10 transition-colors`}
       aria-label="Toggle theme"
     >
       {mounted && resolved === "dark" ? (
@@ -82,7 +82,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const hoverClass = navHoverClass(pathname);
   const itemClass = (to: string) =>
-    `${navItemClass} ${hoverClass}${navIsActive(to, pathname) ? ` ${navActiveProps.className}` : ""}`;
+    `${navBaseClass} ${navIsActive(to, pathname) ? navActiveProps.className : navIdleTextClass} ${hoverClass}`;
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">
       <header className="sticky top-0 z-40 backdrop-blur bg-background/80 border-b border-border">
@@ -110,7 +110,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             </Link>
             <Link to="/gallery" className={itemClass("/gallery")}>Gallery</Link>
             <Link to="/about" className={itemClass("/about")}>About</Link>
-            <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className={`${navItemClass} ${hoverClass}`}>Resume</a>
+            <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className={`${navBaseClass} ${navIdleTextClass} ${hoverClass}`}>Resume</a>
             <ThemeToggle hoverClass={hoverClass} />
           </nav>
 
@@ -118,7 +118,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           <Sheet>
             <SheetTrigger asChild>
               <button
-                className="inline-flex items-center justify-center rounded-md p-2 text-muted-foreground hover:text-hover hover:bg-foreground/10 transition-colors md:hidden"
+                className="inline-flex items-center justify-center rounded-md p-2 text-nav-footer hover:text-hover hover:bg-foreground/10 transition-colors md:hidden"
                 aria-label="Open menu"
               >
                 <Menu size={20} strokeWidth={1.6} />
@@ -142,7 +142,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                     </SheetClose>
                   ))}
                   <SheetClose asChild>
-                    <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-1.5 ${navItemClass} ${hoverClass}`}>
+                    <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-1.5 ${navBaseClass} ${navIdleTextClass} ${hoverClass}`}>
                       Resume
                     </a>
                   </SheetClose>
@@ -161,27 +161,27 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       <footer className="border-t border-border mt-8">
         <div className="mx-auto max-w-[1100px] px-6 md:px-10 py-8 flex flex-col items-center gap-y-5 lg:grid lg:grid-cols-3 lg:gap-6 lg:items-center">
           {/* Left: copyright */}
-          <p className="order-last lg:order-none lg:justify-self-start text-sm text-muted-foreground whitespace-pre">
+          <p className="order-last lg:order-none lg:justify-self-start text-sm text-nav-footer whitespace-pre">
             © 2026 SH.   All rights reserved.
           </p>
 
           {/* Middle: nav links */}
           <div className="order-1 lg:order-none lg:justify-self-center flex items-center gap-6 text-sm">
-            <Link to="/" hash="case-studies" className="text-muted-foreground hover:text-hover transition-colors">Case Studies</Link>
-            <Link to="/ai" className="text-muted-foreground hover:text-hover transition-colors">AI</Link>
-            <Link to="/gallery" className="text-muted-foreground hover:text-hover transition-colors">Gallery</Link>
-            <Link to="/about" className="text-muted-foreground hover:text-hover transition-colors">About</Link>
+            <Link to="/" hash="case-studies" className="text-nav-footer hover:text-hover transition-colors">Case Studies</Link>
+            <Link to="/ai" className="text-nav-footer hover:text-hover transition-colors">AI</Link>
+            <Link to="/gallery" className="text-nav-footer hover:text-hover transition-colors">Gallery</Link>
+            <Link to="/about" className="text-nav-footer hover:text-hover transition-colors">About</Link>
           </div>
 
           {/* Right: social icons */}
           <div className="order-2 lg:order-none lg:justify-self-end flex items-center gap-5">
-            <a href="mailto:surbhihote@gmail.com" className="text-muted-foreground hover:text-hover transition-colors" aria-label="Email">
+            <a href="mailto:surbhihote@gmail.com" className="text-nav-footer hover:text-hover transition-colors" aria-label="Email">
               <Mail size={18} strokeWidth={1.6} />
             </a>
-            <a href="https://www.linkedin.com/in/surbhihote/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-hover transition-colors" aria-label="LinkedIn">
+            <a href="https://www.linkedin.com/in/surbhihote/" target="_blank" rel="noopener noreferrer" className="text-nav-footer hover:text-hover transition-colors" aria-label="LinkedIn">
               <Linkedin size={18} strokeWidth={1.6} />
             </a>
-            <a href="https://github.com/Sur22" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-hover transition-colors" aria-label="GitHub">
+            <a href="https://github.com/Sur22" target="_blank" rel="noopener noreferrer" className="text-nav-footer hover:text-hover transition-colors" aria-label="GitHub">
               <Github size={18} strokeWidth={1.6} />
             </a>
           </div>

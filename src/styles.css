@@ -149,6 +149,7 @@
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
+  --color-nav-footer: var(--nav-footer);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
@@ -275,6 +276,7 @@
   --secondary-foreground: var(--ink);
   --muted: oklch(0.93 0.018 78);
   --muted-foreground: oklch(0.45 0.02 70);
+  --nav-footer: var(--muted-foreground);
   --accent: var(--clay);
   --accent-foreground: var(--paper);
   --destructive: oklch(0.55 0.22 27);
@@ -320,6 +322,9 @@
   --secondary-foreground: var(--ink);
   --muted: oklch(0.22 0.018 70);
   --muted-foreground: oklch(0.62 0.02 70);
+  /* Match the case-study card subtitle color (text-foreground/85 on
+     .study-card-surface) for top nav and footer text in dark mode. */
+  --nav-footer: color-mix(in oklab, oklch(0.95 0.01 70) 85%, transparent);
   /* The accent follows the clay blue above, so the hero name, the selected
      nav item and the card stat numbers all land on the same pale blue. */
   --accent: var(--clay);
